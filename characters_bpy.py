@@ -156,9 +156,9 @@ Z_TORSO, TORSO_RX, TORSO_RY, TORSO_HZ = 0.855, 0.214, 0.212, 0.285
 # 1B. BULLETPROOF 2.5D OUTLINE CONSTANTS & HELPERS (SHARED BY SCENES)
 # ====================================================================
 HEAD_OUTLINE_THICKNESS = 0.052
-HEAD_OUTLINE_MIN_FACTOR = 0.62
-HAIR_OUTLINE_THICKNESS = 0.044
-HAIR_OUTLINE_MIN_FACTOR = 0.62
+HEAD_OUTLINE_MIN_FACTOR = 0.65
+HAIR_OUTLINE_THICKNESS = 0.046
+HAIR_OUTLINE_MIN_FACTOR = 0.68
 TORSO_OUTLINE_BASE = 0.030
 TORSO_OUTLINE_VAR = 0.024
 
@@ -721,10 +721,10 @@ def build_character(preset_key, override=None, location=(0.0, 0.0, 0.0), rot_z=0
     col_rig.objects.link(root)
 
     # Materials
-    mat_outline = bpy.data.materials.get("Mat_Outline_Ink") or make_flat_mat("Mat_Outline_Ink", "#040406", backface_cull=True)
+    mat_outline = bpy.data.materials.get("Mat_Outline_Ink") or make_flat_mat("Mat_Outline_Ink", "#010102", backface_cull=True)
     mat_holdout = bpy.data.materials.get("Mat_Torso_Holdout") or make_holdout_mat("Mat_Torso_Holdout")
     mat_holdout_cull = bpy.data.materials.get("Mat_Torso_Outline_Holdout") or make_holdout_mat("Mat_Torso_Outline_Holdout", backface_cull=True)
-    mat_ink = bpy.data.materials.get("Mat_Ink_Black") or make_flat_mat("Mat_Ink_Black", "#080809")
+    mat_ink = bpy.data.materials.get("Mat_Ink_Black") or make_flat_mat("Mat_Ink_Black", "#010102")
     mat_seam_dark = bpy.data.materials.get("Mat_Seam") or make_flat_mat("Mat_Seam", "#170507")
     mat_white_flat = bpy.data.materials.get("Mat_White_Flat") or make_flat_mat("Mat_White_Flat", "#FFFFFF")
 
@@ -771,7 +771,7 @@ def build_character(preset_key, override=None, location=(0.0, 0.0, 0.0), rot_z=0
         mod.thickness = max_thickness * scale
         mod.offset = 1.0
         mod.use_flip_normals = True
-        mod.use_even_offset = True
+        mod.use_even_offset = False
         mod.use_quality_normals = True
         mod.use_rim = False
         mod.material_offset = 1
@@ -884,7 +884,7 @@ def build_character(preset_key, override=None, location=(0.0, 0.0, 0.0), rot_z=0
                 pb = hl_fn(a)
                 phi = pb + v * (math.pi * 0.494 - pb)
                 ux, uy, uz = math.cos(phi) * math.sin(a), -math.cos(phi) * math.cos(a), math.sin(phi)
-                lk = (0.0026 * math.sin(8 * a + 0.6) + 0.0012 * math.cos(13 * a - 0.4)) * math.sin(v * math.pi)
+                lk = (0.0026 * math.sin(8 * a + 0.6) + 0.0012 * math.cos(13 * a - 0.4)) * (math.sin(v * math.pi) ** 2.2)
                 x, y, z = deform_head_point(ux, uy, uz, 0.012 + 0.010 * (v ** 1.1) + lk)
                 if extra_fn:
                     dx, dy, dz = extra_fn(ux, uy, uz, a, v)
@@ -896,7 +896,7 @@ def build_character(preset_key, override=None, location=(0.0, 0.0, 0.0), rot_z=0
             ex_top = tuple(sum(p[k] for p in pts_top) / 4.0 for k in range(3))
         else:
             ex_top = (0.0, 0.0, 0.0)
-        htv_base = deform_head_point(-0.01, 0, 1, 0.022)
+        htv_base = deform_head_point(0.0, 0.0, 1.0, 0.022)
         htv = bm_h.verts.new((htv_base[0] + ex_top[0], htv_base[1] + ex_top[1], htv_base[2] + ex_top[2]))
         for j in range(len(h_rings) - 1):
             for i in range(H_NU):
@@ -905,25 +905,61 @@ def build_character(preset_key, override=None, location=(0.0, 0.0, 0.0), rot_z=0
         for i in range(H_NU):
             bm_h.faces.new((h_rings[-1][i], h_rings[-1][(i + 1) % H_NU], htv))
         bmesh.ops.recalc_face_normals(bm_h, faces=bm_h.faces)
+        outer_rings_co = [[v.co.copy() for v in ring] for ring in h_rings[2:]]
+        htv_co = htv.co.copy()
         mh = bpy.data.meshes.new(pfx + "Hair_M")
         bm_h.to_mesh(mh); bm_h.free()
         oh = bpy.data.objects.new(pfx + "NG_Hair", mh)
         bpy.context.collection.objects.link(oh)
         oh.data.materials.append(mat_override or mat_hair)
         set_smooth(oh)
-        oh.data.materials.append(mat_outline)
-        vg = oh.vertex_groups.new(name="InkWeight")
-        for v in oh.data.vertices:
-            ring_idx = v.index // H_NU
-            w = compute_hair_ink_weight(v.co, ring_idx, H_NU)
-            vg.add([v.index], w, "REPLACE")
-        md = oh.modifiers.new("Dynamic_Ink_Outline", "SOLIDIFY")
-        md.thickness, md.offset, md.use_flip_normals, md.material_offset = HAIR_OUTLINE_THICKNESS, 1.0, True, 1
-        md.use_even_offset = True
-        md.use_quality_normals = True
-        md.use_rim = False
-        md.vertex_group, md.thickness_vertex_group = "InkWeight", HAIR_OUTLINE_MIN_FACTOR
         link_part(oh, col_head)
+
+        # Dedicated smooth radial NG_Hair_Outline (zero Solidify folding, strictly inward backface-culled ink shell)
+        hc_vec = Vector((0.0, 0.0, Z_HEAD))
+        bm_ho = bmesh.new()
+        collar_ring = []
+        ho_rings = []
+        for i in range(H_NU):
+            p0 = outer_rings_co[0][i]
+            rad0 = (p0 - hc_vec).normalized()
+            collar_ring.append(bm_ho.verts.new(p0 - rad0 * 0.008))
+        ho_rings.append(collar_ring)
+        for j, ring_co in enumerate(outer_rings_co):
+            ring_v = []
+            for i, p in enumerate(ring_co):
+                rad = (p - hc_vec).normalized()
+                a = i / H_NU * 2.0 * math.pi - math.pi
+                back_blend = max(0.0, min(1.0, (abs(a) - 1.15) / 0.40))
+                ef_front = min(1.0, (j / 3.0) ** 1.15)
+                ef_back = min(1.0, ((j + 0.8) / 3.0) ** 1.1)
+                ef = ef_front * (1.0 - back_blend) + ef_back * back_blend
+                ht = max(0.0, 1.0 - max(0.0, (p.z - Z_HEAD) / HEAD_RZ - 0.18) * 0.65)
+                ang = math.atan2(p.y, p.x)
+                bw_ink = 0.10 * math.sin(2.0 * ang + 0.8) + 0.06 * math.cos(4.0 * ang)
+                w = max(HAIR_OUTLINE_MIN_FACTOR, min(1.0, 0.68 + 0.30 * ht + bw_ink))
+                if j == 0:
+                    off = -0.004 * (1.0 - back_blend) + HAIR_OUTLINE_THICKNESS * ef * w * back_blend
+                else:
+                    off = HAIR_OUTLINE_THICKNESS * ef * w
+                ring_v.append(bm_ho.verts.new(p + rad * off))
+            ho_rings.append(ring_v)
+        htv_rad = (htv_co - hc_vec).normalized()
+        htv_out = bm_ho.verts.new(htv_co + htv_rad * (HAIR_OUTLINE_THICKNESS * 0.88))
+        for j in range(len(ho_rings) - 1):
+            for i in range(H_NU):
+                inext = (i + 1) % H_NU
+                # Reversed winding relative to outward base dome -> strictly inward normals for backface_cull
+                bm_ho.faces.new((ho_rings[j][i], ho_rings[j + 1][i], ho_rings[j + 1][inext], ho_rings[j][inext]))
+        for i in range(H_NU):
+            bm_ho.faces.new((ho_rings[-1][i], htv_out, ho_rings[-1][(i + 1) % H_NU]))
+        m_ho = bpy.data.meshes.new(pfx + "Hair_Outline_M")
+        bm_ho.to_mesh(m_ho); bm_ho.free()
+        o_hair_out = bpy.data.objects.new(pfx + "NG_Hair_Outline", m_ho)
+        bpy.context.collection.objects.link(o_hair_out)
+        o_hair_out.data.materials.append(mat_outline)
+        set_smooth(o_hair_out)
+        link_part(o_hair_out, col_head)
         if add_line:
             hl_pts = []
             for i in range(96):
@@ -945,20 +981,21 @@ def build_character(preset_key, override=None, location=(0.0, 0.0, 0.0), rot_z=0
 
         def extra_bima(ux, uy, uz, a, v):
             cw = max(0.0, uz) ** 1.45
-            ruff = 0.016 * math.sin(5 * a + 0.4) + 0.010 * math.cos(8 * a - 0.7)
-            top_lift = 0.028 * math.exp(-(((ux + 0.12) ** 2) / 0.14 + ((uy + 0.05) ** 2) / 0.16))
-            return (ux * 0.012 * (1 - abs(uz)), uy * 0.012 * (1 - abs(uz)), cw * (top_lift + max(0.0, ruff)))
+            pole_damp = math.sin(v * math.pi) ** 2.0
+            ruff = 0.5 * (1.0 + 0.65 * math.sin(5 * a + 0.4) + 0.35 * math.cos(8 * a - 0.7)) * 0.014 * pole_damp
+            top_lift = 0.024 * math.exp(-(((ux + 0.12) ** 2) / 0.14 + ((uy + 0.05) ** 2) / 0.16))
+            return (ux * 0.012 * (1 - abs(uz)), uy * 0.012 * (1 - abs(uz)), cw * (top_lift + ruff))
 
         build_hair_dome(hl_bima, extra_bima)
-        # Soft curved tousled locks hugging the crown/forehead cleanly
+        # Soft curved tousled locks hugging the crown/forehead cleanly (no exploding SOLIDIFY tips)
         locks = [
             [(-0.08, -0.25, 0.20, 0.85), (-0.15, -0.32, 0.15, 0.92), (-0.19, -0.33, 0.09, 0.28)],
             [(0.04, -0.26, 0.21, 0.85), (0.09, -0.33, 0.16, 0.90), (0.12, -0.34, 0.10, 0.25)],
-            [(-0.03, 0.02, 0.29, 0.88), (-0.07, 0.06, 0.34, 0.94), (-0.11, 0.11, 0.34, 0.25)],
-            [(0.06, 0.04, 0.28, 0.86), (0.12, 0.10, 0.32, 0.90), (0.17, 0.16, 0.30, 0.24)],
+            [(-0.03, 0.02, 0.26, 0.88), (-0.07, 0.05, 0.30, 0.90), (-0.10, 0.09, 0.29, 0.28)],
+            [(0.06, 0.04, 0.26, 0.86), (0.11, 0.08, 0.29, 0.88), (0.15, 0.12, 0.27, 0.26)],
         ]
         for idx, lk in enumerate(locks):
-            make_curve_obj(f"Bima_Lock_{idx}", [(x, y, Z_HEAD + z, r) for x, y, z, r in lk], 0.028, mat_hair, col_head, outline=(0.014, 0.65))
+            make_curve_obj(f"Bima_Lock_{idx}", [(x, y, Z_HEAD + z, r) for x, y, z, r in lk], 0.028, mat_hair, col_head, outline=None)
     elif st == "cepol_jepit":
         # Bu Ratna: neatly pulled-up hair with high top bun and large curved turmeric hair clip
         build_hair_dome(lambda a: -0.02 - 0.32 * (0.5 * (1 - math.cos(a))) + math.exp(-((a / 1.12) ** 4)) * (0.54 + 0.04 * math.cos(2 * a)))

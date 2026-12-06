@@ -283,9 +283,9 @@ def build_act1_kost(scene, samples=10):
     key_scale(bima["back"], 136, (1.0, 1.0, 1.0))
 
     bima_root.rotation_mode = "XYZ"
-    key_loc(bima_root, 1, (-0.36, 0.86, 0.78))
+    key_loc(bima_root, 1, (-0.58, 0.86, 0.78))
     key_rot(bima_root, 1, (math.radians(-87.0), 0.0, math.radians(-90.0)))
-    key_loc(bima_root, 122, (-0.36, 0.86, 0.78))
+    key_loc(bima_root, 122, (-0.58, 0.86, 0.78))
     key_rot(bima_root, 122, (math.radians(-87.0), 0.0, math.radians(-90.0)))
 
     # Geser Kost_SunBeam sedikit ke atas-belakang agar tidak menyelimuti tubuh Bima dengan kabut putih berlebih
@@ -302,9 +302,9 @@ def build_act1_kost(scene, samples=10):
         key_scale(eo, 20, (1.0, 1.0, 1.0))
 
     # Posisi Holo Battery di atas Bima saat berbaring lalu mengikuti ke lorong
-    key_loc(bat["pivot"], 1, (0.94, 0.94, 1.46))
+    key_loc(bat["pivot"], 1, (0.74, 0.88, 1.46))
     key_rot(bat["pivot"], 1, (0.0, 0.0, math.radians(-32.0)))
-    key_loc(bat["pivot"], 114, (0.94, 0.94, 1.46))
+    key_loc(bat["pivot"], 122, (0.74, 0.88, 1.46))
     key_loc(bat["pivot"], 138, (0.12, 0.34, 1.98))
     key_rot(bat["pivot"], 138, (0.0, 0.0, math.radians(-32.0)))
     key_loc(bat["pivot"], 166, (-1.15, -0.95, 1.98))
@@ -506,30 +506,30 @@ def build_act2_kantor(scene, samples=10):
         key_scale(st_obj, f0 + 4, (1.22, 1.22, 1.22))
         key_scale(st_obj, f0 + 8, (1.0, 1.0, 1.0))
 
-    # Dina duduk di dina_chair lalu meluncur ke samping kiri Bima (tidak menghalangi foreground malam)
+    # Dina duduk di dina_chair lalu meluncur ke samping kiri Bima (bebas clearance outline kepala)
     dina_chair = info.get("dina_chair")
     set_pose_sit(dina, 433, seat_h=0.48, lean_x_deg=18.0, arm_l=(-0.18, -0.26, 0.24), arm_r=(0.20, -0.34, 0.28))
     key_loc(dina_root, 505, (-3.10, 0.70, 0.0))
     key_rot(dina_root, 505, (0.0, 0.0, math.radians(-140.0)))
-    key_loc(dina_root, 528, (-2.44, 0.96, 0.0))
+    key_loc(dina_root, 528, (-2.54, 0.96, 0.0))
     key_rot(dina_root, 528, (0.0, 0.0, math.radians(-142.0)))
-    key_loc(dina_root, 535, (-2.48, 0.94, 0.0))  # Overshoot kursi beroda!
+    key_loc(dina_root, 535, (-2.56, 0.94, 0.0))  # Overshoot kursi beroda!
     if dina_chair:
         key_loc(dina_chair, 505, (-3.10, 0.70, 0.0))
         key_rot(dina_chair, 505, (0.0, 0.0, math.radians(-22.0)))
-        key_loc(dina_chair, 528, (-2.44, 0.96, 0.0))
+        key_loc(dina_chair, 528, (-2.54, 0.96, 0.0))
         key_rot(dina_chair, 528, (0.0, 0.0, math.radians(38.0)))
-        key_loc(dina_chair, 535, (-2.48, 0.94, 0.0))
-        key_loc(dina_chair, 845, (-2.48, 0.94, 0.0))
+        key_loc(dina_chair, 535, (-2.56, 0.94, 0.0))
+        key_loc(dina_chair, 845, (-2.56, 0.94, 0.0))
         key_loc(dina_chair, 865, (-3.05, 1.15, 0.0))
         key_rot(dina_chair, 865, (0.0, 0.0, math.radians(-12.0)))
     animate_mouth_chatter(dina, 515, 575, step=3, amp=0.55)
     for fi in range(525, 575, 8):
         pose_limb_ik(dina, "R", True, (0.18, -0.36, 0.28 + (0.06 if (fi // 8) % 2 == 0 else -0.02)), (0.5, 0.85, 0.0), fi)
 
-    # Pak Hendra melangkah masuk & berdiri menghadap 3/4 ke Bima dan kamera (F572-F608)
+    # Pak Hendra melangkah masuk & berdiri dengan jarak >=0.96m dari Bima (zero head outline intersection)
     set_pose_stand(hendra, 433)
-    animate_walk_cycle(hendra, 572, 608, (0.85, 0.25, 0.0), (-1.10, 0.56, 0.0), math.radians(78.0), math.radians(172.0), cycle_frames=16, stride=0.18)
+    animate_walk_cycle(hendra, 572, 608, (0.85, 0.25, 0.0), (-0.82, 0.36, 0.0), math.radians(78.0), math.radians(172.0), cycle_frames=16, stride=0.18)
     set_pose_stand(hendra, 610, arm_l=(-0.22, -0.10, 0.05), arm_r=(0.14, -0.36, 0.14))
     # Map di meja ikut bergetar ringan saat Pak Hendra menaruh map (F612)
     bima_desk = bpy.data.objects.get("Hero_BimaDesk_Pivot")
@@ -555,8 +555,8 @@ def build_act2_kantor(scene, samples=10):
     set_pose_sit(npc1, 433, seat_h=0.48)
     animate_walk_cycle(npc2, 433, 560, (3.20, -1.65, 0.0), (1.80, -0.30, 0.0), math.radians(55.0), cycle_frames=18, stride=0.17)
     animate_walk_cycle(npc2, 855, 920, (1.80, -0.30, 0.0), (4.20, -2.50, 0.0), math.radians(-125.0), cycle_frames=14, stride=0.18)
-    animate_walk_cycle(dina, 845, 905, (-2.48, 0.94, 0.0), (-0.40, -2.60, 0.0), math.radians(150.0), cycle_frames=12, stride=0.16)
-    animate_walk_cycle(hendra, 780, 860, (-1.10, 0.56, 0.0), (3.80, -2.40, 0.0), math.radians(-120.0), cycle_frames=16, stride=0.18)
+    animate_walk_cycle(dina, 845, 905, (-2.56, 0.94, 0.0), (-0.40, -2.60, 0.0), math.radians(150.0), cycle_frames=12, stride=0.16)
+    animate_walk_cycle(hendra, 780, 860, (-0.82, 0.36, 0.0), (3.80, -2.40, 0.0), math.radians(-120.0), cycle_frames=16, stride=0.18)
     animate_walk_cycle(npc1, 860, 930, (2.20, 0.75, 0.0), (4.40, -2.30, 0.0), math.radians(-130.0), cycle_frames=14, stride=0.18)
 
     # --- SCENE 4 (F841-F1152): Dynamic Story Lighting (Siang -> Senja -> Malam Gelap) ---
