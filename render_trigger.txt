@@ -1,1 +1,1 @@
-Render Senin 1% v1 — crisp radial outlines, forward leg IK, anti-clipping verified (12 samples, 720x1280)
+Render Senin 1% v2 — 30 runners (60 frames/runner), all 6 video fixes verified
