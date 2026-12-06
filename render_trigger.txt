@@ -1,1 +1,1 @@
-Senin 1% v1.0 — 75s 9x16 GitHub Actions render trigger
+Render Senin 1% v1 — crisp radial outlines, forward leg IK, anti-clipping verified (12 samples, 720x1280)

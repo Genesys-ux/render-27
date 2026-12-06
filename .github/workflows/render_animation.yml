@@ -15,7 +15,7 @@ on:
       samples:
         description: "Cycles CPU samples per View Layer"
         required: true
-        default: "10"
+        default: "12"
         type: string
       burn_subtitles:
         description: "Burn Indonesian subtitles onto final MP4"
@@ -55,11 +55,16 @@ jobs:
           tar -xf /tmp/blender.tar.xz -C ~
           rm -f /tmp/blender.tar.xz
 
+      - name: Install Blender Linux runtime libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgl1 libx11-6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+
       - name: Render animation chunk ${{ matrix.chunk }}
         run: |
           mkdir -p frames_out
           RES="${{ github.event.inputs.resolution || '720x1280' }}"
-          SAMPLES="${{ github.event.inputs.samples || '10' }}"
+          SAMPLES="${{ github.event.inputs.samples || '12' }}"
           ~/blender-4.2.16-linux-x64/blender --background --python anim_scenes.py -- \
             --mode render_chunk \
             --chunk ${{ matrix.chunk }} \
