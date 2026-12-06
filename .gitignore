@@ -1,0 +1,17 @@
+# Secrets & API keys
+.env
+.env.local
+
+# Heavy binary outputs & scratch folders
+blend/
+renders/
+frames_out/
+__pycache__/
+*.pyc
+
+# Raw VO segments & large uncompressed WAVs (CI rebuilds final_mix_75s.wav from vo_senin1persen_master.mp3)
+audio/vo_segments/
+audio/voice_design_previews/
+audio/*.wav
+audio/final_mix_75s.mp3
+audio/VO_GUIDE_ELEVENLABS_WEB.md

@@ -1,0 +1,21 @@
+{
+  "displayName": "Bima (Protagonis, 26 th, 168 cm)",
+  "heightCm": 168,
+  "bodyWidth": 0.9,
+  "skinColor": "#CFA07C",
+  "hair": "messy_bima",
+  "hairColor": "#181A20",
+  "expr": "tired_polite",
+  "pose": "slouched_tired",
+  "outfit": "shirt_chino",
+  "primaryColor": "#9EB7CE",
+  "secondaryColor": "#272D38",
+  "accentColor": "#17191E",
+  "headgear": "none",
+  "handprop": "none",
+  "backprop": "backpack_full",
+  "bg": "studio",
+  "outlineScale": 1.0,
+  "lightAngle": -34,
+  "activeCastId": "bima"
+}

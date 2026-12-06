@@ -1,0 +1,21 @@
+{
+  "displayName": "Pak Hendra (Bos Kantor, 45 th, 178 cm)",
+  "heightCm": 178,
+  "bodyWidth": 1.04,
+  "skinColor": "#D29D74",
+  "hair": "slick_back_uban",
+  "hairColor": "#1D2028",
+  "expr": "boss_smile",
+  "pose": "confident_wide",
+  "outfit": "office_vest_lanyard",
+  "primaryColor": "#6C7686",
+  "secondaryColor": "#1E2D4A",
+  "accentColor": "#D8E0EB",
+  "headgear": "none",
+  "handprop": "folder_stack",
+  "backprop": "none",
+  "bg": "studio",
+  "outlineScale": 1.0,
+  "lightAngle": -34,
+  "activeCastId": "pak_hendra"
+}

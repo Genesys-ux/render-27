@@ -1,0 +1,21 @@
+{
+  "displayName": "Dina (Rekan Kerja, 25 th, 154 cm)",
+  "heightCm": 154,
+  "bodyWidth": 0.88,
+  "skinColor": "#E0B28D",
+  "hair": "bob_poni",
+  "hairColor": "#2B1E1A",
+  "expr": "hyper_sparkle",
+  "pose": "eager_lean",
+  "outfit": "pastel_blazer",
+  "primaryColor": "#F6D96B",
+  "secondaryColor": "#8AE0C8",
+  "accentColor": "#FAFBFD",
+  "headgear": "glasses_big",
+  "handprop": "coffee_tumbler",
+  "backprop": "none",
+  "bg": "studio",
+  "outlineScale": 1.0,
+  "lightAngle": -34,
+  "activeCastId": "dina"
+}

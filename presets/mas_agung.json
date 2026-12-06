@@ -1,0 +1,21 @@
+{
+  "displayName": "Mas Agung (Penjual Kopi, 32 th, 170 cm)",
+  "heightCm": 170,
+  "bodyWidth": 1.08,
+  "skinColor": "#BA835A",
+  "hair": "short_neat",
+  "hairColor": "#1B1C20",
+  "expr": "warm_mustache",
+  "pose": "hold_item",
+  "outfit": "warkop_apron",
+  "primaryColor": "#2F4534",
+  "secondaryColor": "#7C4F2E",
+  "accentColor": "#EADBC2",
+  "headgear": "none",
+  "handprop": "kopi_gelas",
+  "backprop": "none",
+  "bg": "studio",
+  "outlineScale": 1.0,
+  "lightAngle": -34,
+  "activeCastId": "mas_agung"
+}

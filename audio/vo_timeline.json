@@ -1,0 +1,995 @@
+{
+  "project": "Senin 1%",
+  "fps": 24,
+  "total_duration_sec": 75.0,
+  "total_frames": 1800,
+  "voice": {
+    "voice_id": "id-ID-ArdiNeural",
+    "name": "Ardi (id-ID-ArdiNeural)",
+    "labels": {},
+    "model_id": "eleven_multilingual_v2",
+    "output_format": "mp3_44100_128"
+  },
+  "files": {
+    "master_wav": "C:\\Users\\lutfi\\Downloads\\Animasi #27\\audio\\vo_senin1persen_master.wav",
+    "master_mp3": "C:\\Users\\lutfi\\Downloads\\Animasi #27\\audio\\vo_senin1persen_master.mp3",
+    "srt": "C:\\Users\\lutfi\\Downloads\\Animasi #27\\audio\\vo_senin1persen.srt"
+  },
+  "segments": [
+    {
+      "id": "vo_01_hook",
+      "scene": "Kamar Kost (Hook)",
+      "script_window": [
+        0.0,
+        8.0
+      ],
+      "start_sec": 0.55,
+      "end_sec": 6.6906,
+      "duration_sec": 6.1406,
+      "raw_duration_sec": 6.1406,
+      "atempo_applied": 1.0,
+      "start_frame": 13,
+      "end_frame": 161,
+      "orig_text": "Pernah ngerasa baru bangun tidur, tapi energi hidup udah sisa 1 persen? Kenalin, ini gue setiap Senin pagi.",
+      "tts_text": "Pernah ngerasa baru bangun tidur, tapi energi hidup udah sisa satu persen? Kenalin, ini gue setiap Senin pagi.",
+      "words": [
+        {
+          "word": "Pernah",
+          "start_sec": 0.55,
+          "end_sec": 0.73,
+          "start_frame": 13,
+          "end_frame": 18
+        },
+        {
+          "word": "ngerasa",
+          "start_sec": 0.75,
+          "end_sec": 1.01,
+          "start_frame": 18,
+          "end_frame": 24
+        },
+        {
+          "word": "baru",
+          "start_sec": 1.03,
+          "end_sec": 1.17,
+          "start_frame": 25,
+          "end_frame": 28
+        },
+        {
+          "word": "bangun",
+          "start_sec": 1.19,
+          "end_sec": 1.37,
+          "start_frame": 29,
+          "end_frame": 33
+        },
+        {
+          "word": "tidur,",
+          "start_sec": 1.39,
+          "end_sec": 1.73,
+          "start_frame": 33,
+          "end_frame": 42
+        },
+        {
+          "word": "tapi",
+          "start_sec": 2.15,
+          "end_sec": 2.33,
+          "start_frame": 52,
+          "end_frame": 56
+        },
+        {
+          "word": "energi",
+          "start_sec": 2.37,
+          "end_sec": 2.63,
+          "start_frame": 57,
+          "end_frame": 63
+        },
+        {
+          "word": "hidup",
+          "start_sec": 2.67,
+          "end_sec": 2.89,
+          "start_frame": 64,
+          "end_frame": 69
+        },
+        {
+          "word": "udah",
+          "start_sec": 2.93,
+          "end_sec": 3.05,
+          "start_frame": 70,
+          "end_frame": 73
+        },
+        {
+          "word": "sisa",
+          "start_sec": 3.09,
+          "end_sec": 3.27,
+          "start_frame": 74,
+          "end_frame": 78
+        },
+        {
+          "word": "1",
+          "start_sec": 3.29,
+          "end_sec": 3.45,
+          "start_frame": 79,
+          "end_frame": 83
+        },
+        {
+          "word": "persen?",
+          "start_sec": 3.47,
+          "end_sec": 3.79,
+          "start_frame": 83,
+          "end_frame": 91
+        },
+        {
+          "word": "Kenalin,",
+          "start_sec": 4.71,
+          "end_sec": 5.11,
+          "start_frame": 113,
+          "end_frame": 123
+        },
+        {
+          "word": "ini",
+          "start_sec": 5.57,
+          "end_sec": 5.71,
+          "start_frame": 134,
+          "end_frame": 137
+        },
+        {
+          "word": "gue",
+          "start_sec": 5.75,
+          "end_sec": 5.87,
+          "start_frame": 138,
+          "end_frame": 141
+        },
+        {
+          "word": "setiap",
+          "start_sec": 5.91,
+          "end_sec": 6.15,
+          "start_frame": 142,
+          "end_frame": 148
+        },
+        {
+          "word": "Senin",
+          "start_sec": 6.17,
+          "end_sec": 6.35,
+          "start_frame": 148,
+          "end_frame": 152
+        },
+        {
+          "word": "pagi.",
+          "start_sec": 6.39,
+          "end_sec": 6.65,
+          "start_frame": 153,
+          "end_frame": 160
+        }
+      ]
+    },
+    {
+      "id": "vo_02_lorong",
+      "scene": "Lorong Kost",
+      "script_window": [
+        8.0,
+        18.0
+      ],
+      "start_sec": 8.25,
+      "end_sec": 16.0394,
+      "duration_sec": 7.7894,
+      "raw_duration_sec": 7.7894,
+      "atempo_applied": 1.0,
+      "start_frame": 198,
+      "end_frame": 385,
+      "orig_text": "Baru selangkah keluar kamar, boss pertama udah nunggu. Tagihan kost, keran bocor, sampai pertanyaan kapan nikah—semua borongan di jam tujuh pagi.",
+      "tts_text": "Baru selangkah keluar kamar, bos pertama udah nunggu. Tagihan kost, keran bocor, sampai pertanyaan kapan nikah... semua borongan di jam tujuh pagi.",
+      "words": [
+        {
+          "word": "Baru",
+          "start_sec": 8.27,
+          "end_sec": 8.41,
+          "start_frame": 198,
+          "end_frame": 202
+        },
+        {
+          "word": "selangkah",
+          "start_sec": 8.45,
+          "end_sec": 8.73,
+          "start_frame": 203,
+          "end_frame": 210
+        },
+        {
+          "word": "keluar",
+          "start_sec": 8.75,
+          "end_sec": 8.97,
+          "start_frame": 210,
+          "end_frame": 215
+        },
+        {
+          "word": "kamar,",
+          "start_sec": 9.01,
+          "end_sec": 9.31,
+          "start_frame": 216,
+          "end_frame": 223
+        },
+        {
+          "word": "boss",
+          "start_sec": 9.73,
+          "end_sec": 9.87,
+          "start_frame": 234,
+          "end_frame": 237
+        },
+        {
+          "word": "pertama",
+          "start_sec": 9.91,
+          "end_sec": 10.19,
+          "start_frame": 238,
+          "end_frame": 245
+        },
+        {
+          "word": "udah",
+          "start_sec": 10.25,
+          "end_sec": 10.37,
+          "start_frame": 246,
+          "end_frame": 249
+        },
+        {
+          "word": "nunggu.",
+          "start_sec": 10.41,
+          "end_sec": 10.71,
+          "start_frame": 250,
+          "end_frame": 257
+        },
+        {
+          "word": "Tagihan",
+          "start_sec": 11.61,
+          "end_sec": 11.93,
+          "start_frame": 279,
+          "end_frame": 286
+        },
+        {
+          "word": "kost,",
+          "start_sec": 11.99,
+          "end_sec": 12.23,
+          "start_frame": 288,
+          "end_frame": 294
+        },
+        {
+          "word": "keran",
+          "start_sec": 12.47,
+          "end_sec": 12.63,
+          "start_frame": 299,
+          "end_frame": 303
+        },
+        {
+          "word": "bocor,",
+          "start_sec": 12.67,
+          "end_sec": 13.01,
+          "start_frame": 304,
+          "end_frame": 312
+        },
+        {
+          "word": "sampai",
+          "start_sec": 13.43,
+          "end_sec": 13.63,
+          "start_frame": 322,
+          "end_frame": 327
+        },
+        {
+          "word": "pertanyaan",
+          "start_sec": 13.65,
+          "end_sec": 14.05,
+          "start_frame": 328,
+          "end_frame": 337
+        },
+        {
+          "word": "kapan",
+          "start_sec": 14.09,
+          "end_sec": 14.25,
+          "start_frame": 338,
+          "end_frame": 342
+        },
+        {
+          "word": "nikah—semua",
+          "start_sec": 14.29,
+          "end_sec": 14.87,
+          "start_frame": 343,
+          "end_frame": 357
+        },
+        {
+          "word": "borongan",
+          "start_sec": 14.91,
+          "end_sec": 15.21,
+          "start_frame": 358,
+          "end_frame": 365
+        },
+        {
+          "word": "di",
+          "start_sec": 15.23,
+          "end_sec": 15.31,
+          "start_frame": 366,
+          "end_frame": 367
+        },
+        {
+          "word": "jam",
+          "start_sec": 15.37,
+          "end_sec": 15.47,
+          "start_frame": 369,
+          "end_frame": 371
+        },
+        {
+          "word": "tujuh",
+          "start_sec": 15.51,
+          "end_sec": 15.71,
+          "start_frame": 372,
+          "end_frame": 377
+        },
+        {
+          "word": "pagi.",
+          "start_sec": 15.75,
+          "end_sec": 16.01,
+          "start_frame": 378,
+          "end_frame": 384
+        }
+      ]
+    },
+    {
+      "id": "vo_03_kantor",
+      "scene": "Kantor Open-Space",
+      "script_window": [
+        18.0,
+        35.0
+      ],
+      "start_sec": 18.3,
+      "end_sec": 31.0228,
+      "duration_sec": 12.7228,
+      "raw_duration_sec": 12.7228,
+      "atempo_applied": 1.0,
+      "start_frame": 439,
+      "end_frame": 745,
+      "orig_text": "Sampai kantor, realita makin kejam. Rekan kerja yang energinya kayak minum tiga liter espresso... ketemu bos yang hobi bilang 'revisi tipis ya, Mas' padahal rombak total. Otak ngebul, baterai makin sekarat.",
+      "tts_text": "Sampai kantor, realita makin kejam. Rekan kerja yang energinya kayak minum tiga liter espreso... ketemu bos yang hobi bilang 'revisi tipis ya, Mas', padahal rombak total. Otak ngebul, baterai makin sekarat.",
+      "words": [
+        {
+          "word": "Sampai",
+          "start_sec": 18.34,
+          "end_sec": 18.56,
+          "start_frame": 440,
+          "end_frame": 445
+        },
+        {
+          "word": "kantor,",
+          "start_sec": 18.6,
+          "end_sec": 18.96,
+          "start_frame": 446,
+          "end_frame": 455
+        },
+        {
+          "word": "realita",
+          "start_sec": 19.36,
+          "end_sec": 19.68,
+          "start_frame": 465,
+          "end_frame": 472
+        },
+        {
+          "word": "makin",
+          "start_sec": 19.72,
+          "end_sec": 19.92,
+          "start_frame": 473,
+          "end_frame": 478
+        },
+        {
+          "word": "kejam.",
+          "start_sec": 19.96,
+          "end_sec": 20.34,
+          "start_frame": 479,
+          "end_frame": 488
+        },
+        {
+          "word": "Rekan",
+          "start_sec": 21.26,
+          "end_sec": 21.46,
+          "start_frame": 510,
+          "end_frame": 515
+        },
+        {
+          "word": "kerja",
+          "start_sec": 21.48,
+          "end_sec": 21.72,
+          "start_frame": 516,
+          "end_frame": 521
+        },
+        {
+          "word": "yang",
+          "start_sec": 21.76,
+          "end_sec": 21.84,
+          "start_frame": 522,
+          "end_frame": 524
+        },
+        {
+          "word": "energinya",
+          "start_sec": 21.88,
+          "end_sec": 22.28,
+          "start_frame": 525,
+          "end_frame": 535
+        },
+        {
+          "word": "kayak",
+          "start_sec": 22.319,
+          "end_sec": 22.5,
+          "start_frame": 536,
+          "end_frame": 540
+        },
+        {
+          "word": "minum",
+          "start_sec": 22.54,
+          "end_sec": 22.74,
+          "start_frame": 541,
+          "end_frame": 546
+        },
+        {
+          "word": "tiga",
+          "start_sec": 22.78,
+          "end_sec": 22.92,
+          "start_frame": 547,
+          "end_frame": 550
+        },
+        {
+          "word": "liter",
+          "start_sec": 22.96,
+          "end_sec": 23.12,
+          "start_frame": 551,
+          "end_frame": 555
+        },
+        {
+          "word": "espresso...",
+          "start_sec": 23.18,
+          "end_sec": 23.62,
+          "start_frame": 556,
+          "end_frame": 567
+        },
+        {
+          "word": "ketemu",
+          "start_sec": 24.0,
+          "end_sec": 24.24,
+          "start_frame": 576,
+          "end_frame": 582
+        },
+        {
+          "word": "bos",
+          "start_sec": 24.28,
+          "end_sec": 24.44,
+          "start_frame": 583,
+          "end_frame": 587
+        },
+        {
+          "word": "yang",
+          "start_sec": 24.48,
+          "end_sec": 24.58,
+          "start_frame": 588,
+          "end_frame": 590
+        },
+        {
+          "word": "hobi",
+          "start_sec": 24.6,
+          "end_sec": 24.78,
+          "start_frame": 590,
+          "end_frame": 595
+        },
+        {
+          "word": "bilang",
+          "start_sec": 24.82,
+          "end_sec": 25.4,
+          "start_frame": 596,
+          "end_frame": 610
+        },
+        {
+          "word": "'revisi",
+          "start_sec": 25.42,
+          "end_sec": 25.78,
+          "start_frame": 610,
+          "end_frame": 619
+        },
+        {
+          "word": "tipis",
+          "start_sec": 25.82,
+          "end_sec": 26.08,
+          "start_frame": 620,
+          "end_frame": 626
+        },
+        {
+          "word": "ya,",
+          "start_sec": 26.14,
+          "end_sec": 26.28,
+          "start_frame": 627,
+          "end_frame": 631
+        },
+        {
+          "word": "Mas'",
+          "start_sec": 26.7,
+          "end_sec": 26.92,
+          "start_frame": 641,
+          "end_frame": 646
+        },
+        {
+          "word": "padahal",
+          "start_sec": 27.26,
+          "end_sec": 27.58,
+          "start_frame": 654,
+          "end_frame": 662
+        },
+        {
+          "word": "rombak",
+          "start_sec": 27.62,
+          "end_sec": 27.8,
+          "start_frame": 663,
+          "end_frame": 667
+        },
+        {
+          "word": "total.",
+          "start_sec": 27.86,
+          "end_sec": 28.22,
+          "start_frame": 669,
+          "end_frame": 677
+        },
+        {
+          "word": "Otak",
+          "start_sec": 29.16,
+          "end_sec": 29.32,
+          "start_frame": 700,
+          "end_frame": 704
+        },
+        {
+          "word": "ngebul,",
+          "start_sec": 29.34,
+          "end_sec": 29.66,
+          "start_frame": 704,
+          "end_frame": 712
+        },
+        {
+          "word": "baterai",
+          "start_sec": 30.08,
+          "end_sec": 30.42,
+          "start_frame": 722,
+          "end_frame": 730
+        },
+        {
+          "word": "makin",
+          "start_sec": 30.46,
+          "end_sec": 30.68,
+          "start_frame": 731,
+          "end_frame": 736
+        },
+        {
+          "word": "sekarat.",
+          "start_sec": 30.72,
+          "end_sec": 31.0,
+          "start_frame": 737,
+          "end_frame": 744
+        }
+      ]
+    },
+    {
+      "id": "vo_04_sore",
+      "scene": "Kantor Open-Space (Sore)",
+      "script_window": [
+        35.0,
+        48.0
+      ],
+      "start_sec": 35.6,
+      "end_sec": 41.9669,
+      "duration_sec": 6.3669,
+      "raw_duration_sec": 6.3669,
+      "atempo_applied": 1.0,
+      "start_frame": 854,
+      "end_frame": 1007,
+      "orig_text": "Jam pulang cuma mitos. Kadang kita bukan capek kerja... kita cuma capek pura-pura kuat di depan semua orang.",
+      "tts_text": "Jam pulang cuma mitos. Kadang kita bukan capek kerja... kita cuma capek pura-pura kuat di depan semua orang.",
+      "words": [
+        {
+          "word": "Jam",
+          "start_sec": 35.68,
+          "end_sec": 35.84,
+          "start_frame": 856,
+          "end_frame": 860
+        },
+        {
+          "word": "pulang",
+          "start_sec": 35.88,
+          "end_sec": 36.16,
+          "start_frame": 861,
+          "end_frame": 868
+        },
+        {
+          "word": "cuma",
+          "start_sec": 36.2,
+          "end_sec": 36.38,
+          "start_frame": 869,
+          "end_frame": 873
+        },
+        {
+          "word": "mitos.",
+          "start_sec": 36.42,
+          "end_sec": 36.88,
+          "start_frame": 874,
+          "end_frame": 885
+        },
+        {
+          "word": "Kadang",
+          "start_sec": 37.92,
+          "end_sec": 38.18,
+          "start_frame": 910,
+          "end_frame": 916
+        },
+        {
+          "word": "kita",
+          "start_sec": 38.22,
+          "end_sec": 38.38,
+          "start_frame": 917,
+          "end_frame": 921
+        },
+        {
+          "word": "bukan",
+          "start_sec": 38.42,
+          "end_sec": 38.6,
+          "start_frame": 922,
+          "end_frame": 926
+        },
+        {
+          "word": "capek",
+          "start_sec": 38.64,
+          "end_sec": 38.86,
+          "start_frame": 927,
+          "end_frame": 933
+        },
+        {
+          "word": "kerja...",
+          "start_sec": 38.88,
+          "end_sec": 39.26,
+          "start_frame": 933,
+          "end_frame": 942
+        },
+        {
+          "word": "kita",
+          "start_sec": 39.72,
+          "end_sec": 39.9,
+          "start_frame": 953,
+          "end_frame": 958
+        },
+        {
+          "word": "cuma",
+          "start_sec": 39.94,
+          "end_sec": 40.1,
+          "start_frame": 959,
+          "end_frame": 962
+        },
+        {
+          "word": "capek",
+          "start_sec": 40.14,
+          "end_sec": 40.34,
+          "start_frame": 963,
+          "end_frame": 968
+        },
+        {
+          "word": "pura-pura",
+          "start_sec": 40.38,
+          "end_sec": 40.72,
+          "start_frame": 969,
+          "end_frame": 977
+        },
+        {
+          "word": "kuat",
+          "start_sec": 40.76,
+          "end_sec": 40.96,
+          "start_frame": 978,
+          "end_frame": 983
+        },
+        {
+          "word": "di",
+          "start_sec": 41.0,
+          "end_sec": 41.06,
+          "start_frame": 984,
+          "end_frame": 985
+        },
+        {
+          "word": "depan",
+          "start_sec": 41.1,
+          "end_sec": 41.34,
+          "start_frame": 986,
+          "end_frame": 992
+        },
+        {
+          "word": "semua",
+          "start_sec": 41.38,
+          "end_sec": 41.62,
+          "start_frame": 993,
+          "end_frame": 999
+        },
+        {
+          "word": "orang.",
+          "start_sec": 41.7,
+          "end_sec": 41.94,
+          "start_frame": 1001,
+          "end_frame": 1007
+        }
+      ]
+    },
+    {
+      "id": "vo_05_warkop",
+      "scene": "Warung Kopi Pinggir Jalan",
+      "script_window": [
+        48.0,
+        63.0
+      ],
+      "start_sec": 48.6,
+      "end_sec": 54.1074,
+      "duration_sec": 5.5074,
+      "raw_duration_sec": 5.5074,
+      "atempo_applied": 1.0,
+      "start_frame": 1166,
+      "end_frame": 1299,
+      "orig_text": "Lucunya, buat nge-cas hidup yang udah hampir mati total, kita nggak selalu butuh liburan mahal ke luar negeri.",
+      "tts_text": "Lucunya, buat ngecas hidup yang udah hampir mati total, kita nggak selalu butuh liburan mahal ke luar negeri.",
+      "words": [
+        {
+          "word": "Lucunya,",
+          "start_sec": 48.62,
+          "end_sec": 49.08,
+          "start_frame": 1167,
+          "end_frame": 1178
+        },
+        {
+          "word": "buat",
+          "start_sec": 49.62,
+          "end_sec": 49.76,
+          "start_frame": 1191,
+          "end_frame": 1194
+        },
+        {
+          "word": "nge-cas",
+          "start_sec": 49.8,
+          "end_sec": 50.04,
+          "start_frame": 1195,
+          "end_frame": 1201
+        },
+        {
+          "word": "hidup",
+          "start_sec": 50.06,
+          "end_sec": 50.32,
+          "start_frame": 1201,
+          "end_frame": 1208
+        },
+        {
+          "word": "yang",
+          "start_sec": 50.36,
+          "end_sec": 50.44,
+          "start_frame": 1209,
+          "end_frame": 1211
+        },
+        {
+          "word": "udah",
+          "start_sec": 50.48,
+          "end_sec": 50.6,
+          "start_frame": 1212,
+          "end_frame": 1214
+        },
+        {
+          "word": "hampir",
+          "start_sec": 50.64,
+          "end_sec": 50.88,
+          "start_frame": 1215,
+          "end_frame": 1221
+        },
+        {
+          "word": "mati",
+          "start_sec": 50.92,
+          "end_sec": 51.08,
+          "start_frame": 1222,
+          "end_frame": 1226
+        },
+        {
+          "word": "total,",
+          "start_sec": 51.14,
+          "end_sec": 51.5,
+          "start_frame": 1227,
+          "end_frame": 1236
+        },
+        {
+          "word": "kita",
+          "start_sec": 51.96,
+          "end_sec": 52.14,
+          "start_frame": 1247,
+          "end_frame": 1251
+        },
+        {
+          "word": "nggak",
+          "start_sec": 52.16,
+          "end_sec": 52.3,
+          "start_frame": 1252,
+          "end_frame": 1255
+        },
+        {
+          "word": "selalu",
+          "start_sec": 52.34,
+          "end_sec": 52.58,
+          "start_frame": 1256,
+          "end_frame": 1262
+        },
+        {
+          "word": "butuh",
+          "start_sec": 52.619,
+          "end_sec": 52.78,
+          "start_frame": 1263,
+          "end_frame": 1267
+        },
+        {
+          "word": "liburan",
+          "start_sec": 52.82,
+          "end_sec": 53.14,
+          "start_frame": 1268,
+          "end_frame": 1275
+        },
+        {
+          "word": "mahal",
+          "start_sec": 53.18,
+          "end_sec": 53.44,
+          "start_frame": 1276,
+          "end_frame": 1283
+        },
+        {
+          "word": "ke",
+          "start_sec": 53.48,
+          "end_sec": 53.54,
+          "start_frame": 1284,
+          "end_frame": 1285
+        },
+        {
+          "word": "luar",
+          "start_sec": 53.58,
+          "end_sec": 53.72,
+          "start_frame": 1286,
+          "end_frame": 1289
+        },
+        {
+          "word": "negeri.",
+          "start_sec": 53.76,
+          "end_sec": 54.08,
+          "start_frame": 1290,
+          "end_frame": 1298
+        }
+      ]
+    },
+    {
+      "id": "vo_06_penutup",
+      "scene": "Warung Kopi Pinggir Jalan (Penutup)",
+      "script_window": [
+        63.0,
+        75.0
+      ],
+      "start_sec": 63.4,
+      "end_sec": 71.6378,
+      "duration_sec": 8.2378,
+      "raw_duration_sec": 8.2378,
+      "atempo_applied": 1.0,
+      "start_frame": 1522,
+      "end_frame": 1719,
+      "orig_text": "Cukup kopi panas, gorengan, dan satu orang yang nggak nuntut apa-apa dari kita. Besok? Kita hadapi lagi.",
+      "tts_text": "Cukup kopi panas, gorengan, dan satu orang yang nggak nuntut apa-apa dari kita. Besok? Kita hadapi lagi.",
+      "words": [
+        {
+          "word": "Cukup",
+          "start_sec": 63.4,
+          "end_sec": 63.62,
+          "start_frame": 1522,
+          "end_frame": 1527
+        },
+        {
+          "word": "kopi",
+          "start_sec": 63.66,
+          "end_sec": 63.86,
+          "start_frame": 1528,
+          "end_frame": 1533
+        },
+        {
+          "word": "panas,",
+          "start_sec": 63.9,
+          "end_sec": 64.3,
+          "start_frame": 1534,
+          "end_frame": 1543
+        },
+        {
+          "word": "gorengan,",
+          "start_sec": 64.74,
+          "end_sec": 65.22,
+          "start_frame": 1554,
+          "end_frame": 1565
+        },
+        {
+          "word": "dan",
+          "start_sec": 65.76,
+          "end_sec": 65.88,
+          "start_frame": 1578,
+          "end_frame": 1581
+        },
+        {
+          "word": "satu",
+          "start_sec": 65.92,
+          "end_sec": 66.12,
+          "start_frame": 1582,
+          "end_frame": 1587
+        },
+        {
+          "word": "orang",
+          "start_sec": 66.16,
+          "end_sec": 66.34,
+          "start_frame": 1588,
+          "end_frame": 1592
+        },
+        {
+          "word": "yang",
+          "start_sec": 66.38,
+          "end_sec": 66.46,
+          "start_frame": 1593,
+          "end_frame": 1595
+        },
+        {
+          "word": "nggak",
+          "start_sec": 66.48,
+          "end_sec": 66.58,
+          "start_frame": 1596,
+          "end_frame": 1598
+        },
+        {
+          "word": "nuntut",
+          "start_sec": 66.62,
+          "end_sec": 66.88,
+          "start_frame": 1599,
+          "end_frame": 1605
+        },
+        {
+          "word": "apa-apa",
+          "start_sec": 66.96,
+          "end_sec": 67.28,
+          "start_frame": 1607,
+          "end_frame": 1615
+        },
+        {
+          "word": "dari",
+          "start_sec": 67.32,
+          "end_sec": 67.48,
+          "start_frame": 1616,
+          "end_frame": 1620
+        },
+        {
+          "word": "kita.",
+          "start_sec": 67.52,
+          "end_sec": 67.86,
+          "start_frame": 1620,
+          "end_frame": 1629
+        },
+        {
+          "word": "Besok?",
+          "start_sec": 69.0,
+          "end_sec": 69.54,
+          "start_frame": 1656,
+          "end_frame": 1669
+        },
+        {
+          "word": "Kita",
+          "start_sec": 70.62,
+          "end_sec": 70.86,
+          "start_frame": 1695,
+          "end_frame": 1701
+        },
+        {
+          "word": "hadapi",
+          "start_sec": 70.9,
+          "end_sec": 71.22,
+          "start_frame": 1702,
+          "end_frame": 1709
+        },
+        {
+          "word": "lagi.",
+          "start_sec": 71.28,
+          "end_sec": 71.58,
+          "start_frame": 1711,
+          "end_frame": 1718
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "displayName": "Raka (Karyawan NPC, 27 th, 166 cm)",
+  "heightCm": 166,
+  "bodyWidth": 0.96,
+  "skinColor": "#CCA07A",
+  "hair": "classic",
+  "hairColor": "#221F1D",
+  "expr": "calm_kind",
+  "pose": "relaxed",
+  "outfit": "office_casual",
+  "primaryColor": "#5C6D7E",
+  "secondaryColor": "#252A34",
+  "accentColor": "#D99B38",
+  "headgear": "none",
+  "handprop": "paper_coffee",
+  "backprop": "none",
+  "bg": "studio",
+  "outlineScale": 1.0,
+  "lightAngle": -34,
+  "activeCastId": "raka_npc"
+}

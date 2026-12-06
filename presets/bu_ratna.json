@@ -1,0 +1,21 @@
+{
+  "displayName": "Bu Ratna (Ibu Kost, 55 th, 156 cm)",
+  "heightCm": 156,
+  "bodyWidth": 1.14,
+  "skinColor": "#C28860",
+  "hair": "cepol_jepit",
+  "hairColor": "#242224",
+  "expr": "stern_talk",
+  "pose": "akimbo",
+  "outfit": "daster_floral",
+  "primaryColor": "#C43D2B",
+  "secondaryColor": "#8B261D",
+  "accentColor": "#E6A728",
+  "headgear": "reading_glasses",
+  "handprop": "kost_notebook",
+  "backprop": "none",
+  "bg": "studio",
+  "outlineScale": 1.0,
+  "lightAngle": -34,
+  "activeCastId": "bu_ratna"
+}
