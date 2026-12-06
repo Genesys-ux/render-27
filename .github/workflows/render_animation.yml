@@ -30,12 +30,12 @@ on:
 
 jobs:
   render-chunks:
-    name: Render Chunk ${{ matrix.chunk }} / 14
+    name: Render Chunk ${{ matrix.chunk }} / 19
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
 
     steps:
       - name: Checkout repository
@@ -62,16 +62,18 @@ jobs:
 
       - name: Render animation chunk ${{ matrix.chunk }}
         run: |
+          set -o pipefail
           mkdir -p frames_out
           RES="${{ github.event.inputs.resolution || '720x1280' }}"
           SAMPLES="${{ github.event.inputs.samples || '12' }}"
           ~/blender-4.2.16-linux-x64/blender --background --python anim_scenes.py -- \
             --mode render_chunk \
             --chunk ${{ matrix.chunk }} \
-            --total-chunks 15 \
+            --total-chunks 20 \
             --res "$RES" \
             --samples "$SAMPLES" \
-            --out-dir frames_out
+            --out-dir frames_out \
+            2>&1 | grep --line-buffered -E '^(Saved:|Preview|Rendered|Error|Traceback|Blender quit)'
 
       - name: Upload chunk frames
         uses: actions/upload-artifact@v4

@@ -661,6 +661,56 @@ def build_env_kost(scene=None):
         add_cable_catenary(f"Kost_ExtWire_{wi}", (-4.9 + wy, -4.5, 4.38), (-4.9 + wy, 6.2, 4.38), 0.32, 0.012, m_iron_dark, col_arch)
     build_sky_clouds_3d("Kost_", col_arch, [(-10.0, 8.5, 6.8, 1.8, 1.2, 1.0), (-5.5, 12.0, 7.6, 2.2, 1.4, 1.2), (7.5, 5.5, 6.2, 1.9, 1.2, 1.1)])
 
+    # Rich Indonesian Neighborhood & Distant Skyline (Barat lorong + Timur luar jendela kamar)
+    m_ng_bark = make_stylized_mat("Mat_Kost_BgBark", "#5C4033", tex_kind="wood_plank", hex_alt="#3E2723")
+    m_ng_leaf_a = make_stylized_mat("Mat_Kost_BgLeafA", "#2E6F40", tex_kind="foliage", hex_alt="#1E4D2B")
+    m_ng_leaf_b = make_stylized_mat("Mat_Kost_BgLeafB", "#4D9A5A", tex_kind="foliage", hex_alt="#2E6F40")
+    m_ng_tank = make_stylized_mat("Mat_Kost_TorenOrange", "#E06D1F", tex_kind="plastic_sheen", glossy=True, gloss_strength=0.25)
+    m_ng_skyhaze = make_stylized_mat("Mat_Kost_DistantHaze", "#9AAAB8", tex_kind="concrete_office", hex_alt="#7F92A4")
+    m_ng_wall_b = make_stylized_mat("Mat_Kost_BgWallPeach", "#E8D5C4", tex_kind="plaster_peel", hex_alt="#D5BCAA")
+    m_ng_wall_c = make_stylized_mat("Mat_Kost_BgWallSage", "#CFDCD1", tex_kind="plaster_peel", hex_alt="#B8C7BA")
+
+    # Baris kedua rumah/ruko bertingkat, balkon, toren oranye & antena di seberang halaman barat (X=-10.8..-14.5)
+    for bi, (bx, by, bh, bmat) in enumerate([
+        (-11.2, -5.6, 4.4, m_ng_wall_b), (-11.6, -1.2, 5.0, m_wall_cream),
+        (-11.0, 3.2, 4.6, m_ng_wall_c), (-11.8, 7.8, 5.2, m_ng_wall_b),
+    ]):
+        add_box(f"Neighbor2_House_{bi}", bmat, col_arch, (bx, by, bh * 0.5), size=(3.4, 3.8, bh), outline=OL_ARCH * 0.8, mat_outline=mat_out)
+        add_box(f"Neighbor2_Roof_{bi}", m_roof_tile, col_arch, (bx, by, bh + 0.35), (0.0, 0.22, 0.0), size=(3.9, 4.1, 0.22), bevel=0.02, outline=OL_ARCH * 0.8, mat_outline=mat_out)
+        add_box(f"Neighbor2_Balcony_{bi}", m_wall_trim, col_arch, (bx + 1.85, by, 2.35), size=(0.55, 2.4, 0.14))
+        for ri_z in [2.65, 2.95]:
+            add_box(f"Neighbor2_Rail_{bi}_{ri_z:.2f}", m_iron_dark, col_arch, (bx + 2.08, by, ri_z), size=(0.04, 2.3, 0.04))
+        add_cyl(f"Neighbor2_Toren_{bi}", m_ng_tank, col_arch, (bx + 0.8, by + 1.1, bh + 0.72), r=0.42, d=0.85, seg=12, outline=OL_ARCH * 0.7, mat_outline=mat_out)
+        add_cyl(f"Neighbor2_Antenna_{bi}", m_iron_dark, col_arch, (bx - 0.5, by - 0.9, bh + 1.15), r=0.025, d=1.6, seg=6)
+        add_box(f"Neighbor2_AC_{bi}", m_plastic_white, col_arch, (bx + 1.78, by - 0.8, 2.9), size=(0.24, 0.58, 0.40))
+
+    # Pepohonan tropis rindang sepanjang halaman barat & utara
+    for ti, (tx, ty, ts) in enumerate([
+        (-5.6, -5.2, 1.05), (-6.2, -1.3, 0.95), (-6.0, 2.8, 1.15), (-5.8, 6.8, 1.10),
+        (-9.0, -3.4, 1.25), (-9.2, 5.2, 1.20), (-2.2, 8.2, 1.18), (1.8, 8.4, 1.08),
+    ]):
+        add_cyl(f"Kost_TreeTrunk_{ti}", m_ng_bark, col_arch, (tx, ty, 1.25 * ts), r=0.14 * ts, d=2.5 * ts, seg=8)
+        for ci, (dx, dy, dz, cr, cmat) in enumerate([
+            (0.0, 0.0, 2.75, 0.95, m_ng_leaf_a), (-0.45, 0.35, 2.55, 0.72, m_ng_leaf_b), (0.48, -0.30, 2.90, 0.76, m_ng_leaf_a),
+        ]):
+            add_sphere(f"Kost_TreeLeaf_{ti}_{ci}", cmat, col_arch, (tx + dx * ts, ty + dy * ts, dz * ts), r=cr * ts, seg=10, rings=7)
+
+    # Siluet gedung apartemen/kantor jauh berkabut pagi (X=-18..-22)
+    for di, (dx, dy, dh, dw) in enumerate([
+        (-18.5, -6.5, 11.5, 3.6), (-19.5, -1.5, 14.2, 4.0), (-18.0, 3.5, 10.8, 3.4),
+        (-20.2, 8.2, 15.8, 4.4), (-14.5, 11.2, 12.6, 3.8), (-6.5, 13.5, 11.2, 4.2),
+    ]):
+        add_box(f"Kost_DistantTower_{di}", m_ng_skyhaze, col_arch, (dx, dy, dh * 0.5), size=(dw, dw * 0.95, dh))
+
+    # Lingkungan seberang jendela timur kamar Bima (X=+4.8..+12.0, terlihat dari jendela kamar)
+    for ei, (ex, ey, eh) in enumerate([(5.6, -1.6, 3.2), (6.0, 2.2, 3.6), (10.2, 0.4, 7.2)]):
+        add_box(f"East_House_{ei}", m_ng_wall_b if ei != 2 else m_ng_skyhaze, col_arch, (ex, ey, eh * 0.5), size=(2.6, 3.0, eh), outline=OL_ARCH * 0.7, mat_outline=mat_out)
+        if ei < 2:
+            add_box(f"East_Roof_{ei}", m_roof_tile, col_arch, (ex, ey, eh + 0.25), (0.0, -0.22, 0.0), size=(3.0, 3.2, 0.18))
+    add_cyl("East_Tree_Trunk", m_ng_bark, col_arch, (4.4, 0.6, 1.3), r=0.13, d=2.6, seg=8)
+    add_sphere("East_Tree_Crown", m_ng_leaf_b, col_arch, (4.4, 0.6, 2.85), r=0.98, seg=10, rings=7)
+    add_cyl("East_Toren", m_ng_tank, col_arch, (5.2, -1.1, 3.85), r=0.38, d=0.75, seg=10)
+
     # Bedroom Walls & Plin / Baseboards
     add_box("Kost_NorthWall", m_wall_cream, col_arch, (0.0, 1.54, 1.425), size=(3.16, 0.12, 2.85), outline=OL_ARCH, mat_outline=mat_out)
     add_box("Kost_NorthBaseboard", m_wall_trim, col_arch, (0.0, 1.475, 0.055), size=(3.0, 0.022, 0.11), bevel=0.004)

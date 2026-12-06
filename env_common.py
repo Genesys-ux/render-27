@@ -617,7 +617,7 @@ def convert_env_for_cycles_toon(scene, samples=20, keep_transparent=False):
     scene.cycles.device = "CPU"
     scene.cycles.samples = int(samples)
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.01
+    scene.cycles.adaptive_threshold = 0.008
     scene.cycles.use_denoising = True
     scene.cycles.denoiser = "OPENIMAGEDENOISE"
     scene.cycles.max_bounces = 4
@@ -775,7 +775,7 @@ def prepare_cycles_render(scene, samples=20, keep_transparent=False, sun_obj=Non
             update_cycles_sun_dir(sun_obj, sun_nodes)
     scene.cycles.samples = int(samples)
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.01
+    scene.cycles.adaptive_threshold = 0.008
     scene.cycles.use_denoising = True
     scene.cycles.denoiser = "OPENIMAGEDENOISE"
     scene.cycles.max_bounces = 4

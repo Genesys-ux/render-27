@@ -568,35 +568,49 @@ def build_env_kantor(scene=None, mode="day"):
         add_box(f"Kantor_BlindSheet_{bi}", m_blind, col_arch, (bx, 4.81, 3.31 - drop * 0.5), size=(1.46, 0.006, drop))
         add_cyl(f"Kantor_BlindBar_{bi}", m_mullion, col_arch, (bx, 4.81, 3.31 - drop), (0.0, math.pi * 0.5, 0.0), r=0.009, d=1.47, seg=8)
 
-    # City Skyline Towers outside North window (multi-floor window grid & rooftop spires)
+    # City Skyline Towers outside North window (28 multi-depth CBD towers, elevated LRT viaduct & rooftop beacons)
     m_bldg = make_stylized_mat("Mat_Kantor_SkylineBldg", "#1E293B" if is_night else "#76879E", tex_kind="concrete_office", hex_alt="#0F172A" if is_night else "#58687E", tex_scale=2.2)
-    m_win_warm = make_emissive_mat("Mat_Kantor_CityWarm", "#FBBF24", strength=2.2) if is_night else make_stylized_mat("Mat_Kantor_CityDayA", "#A7C4DC", tex_kind="plain_noise")
-    m_win_cool = make_emissive_mat("Mat_Kantor_CityCool", "#93C5FD", strength=1.8) if is_night else make_stylized_mat("Mat_Kantor_CityDayB", "#8EB2CE", tex_kind="plain_noise")
+    m_bldg_far = make_stylized_mat("Mat_Kantor_SkylineFar", "#172033" if is_night else "#94A5BA", tex_kind="concrete_office", hex_alt="#0B1120" if is_night else "#7C8FA6", tex_scale=2.6)
+    m_win_warm = make_emissive_mat("Mat_Kantor_CityWinGlow", "#FBBF24", strength=2.2 if is_night else 0.18)
+    m_win_cool = make_emissive_mat("Mat_Kantor_CityWinCool", "#93C5FD", strength=1.8 if is_night else 0.15)
+    m_beacon_r = make_emissive_mat("Mat_Kantor_SkyBeaconRed", "#EF4444", strength=4.2)
     rng = random.Random(102)
-    for bi in range(15):
-        bx = -13.5 + bi * 1.95 + rng.uniform(-0.22, 0.22)
-        by = 11.2 + (bi % 3) * 4.2 + rng.uniform(0.0, 2.4)
-        bh = rng.uniform(8.5, 19.5)
-        bw = rng.uniform(1.5, 2.4)
-        add_box(f"City_Tower_{bi}", m_bldg, col_arch, (bx, by, bh * 0.5 - 2.0), size=(bw, bw * 0.9, bh), outline=OL_ARCH * 0.6, mat_outline=mat_out)
-        # Mahkota atap / antena gedung
-        add_box(f"City_Crown_{bi}", m_bldg, col_arch, (bx, by, bh - 1.85), size=(bw * 0.65, bw * 0.58, 0.55))
-        if bi % 3 == 0:
-            add_cyl(f"City_Spire_{bi}", m_mullion, col_arch, (bx, by, bh - 0.8), r=0.04, d=1.6, seg=6)
-        # Grid jendela bertingkat yang lebih realistis (tidak satu balok raksasa)
+    for bi in range(28):
+        tier = bi % 3
+        bx = -17.5 + bi * 1.28 + rng.uniform(-0.22, 0.22)
+        by = 9.8 + tier * 5.2 + rng.uniform(0.0, 2.8)
+        bh = rng.uniform(8.5, 16.5) + tier * 3.8
+        bw = rng.uniform(1.4, 2.3)
+        bmat_cur = m_bldg if tier < 2 else m_bldg_far
+        add_box(f"City_Tower_{bi}", bmat_cur, col_arch, (bx, by, bh * 0.5 - 2.0), size=(bw, bw * 0.9, bh), outline=OL_ARCH * 0.55, mat_outline=mat_out)
+        # Mahkota atap, podium setback & antena gedung
+        add_box(f"City_Crown_{bi}", bmat_cur, col_arch, (bx, by, bh - 1.80), size=(bw * 0.65, bw * 0.58, 0.65))
+        if bi % 2 == 0:
+            add_cyl(f"City_Spire_{bi}", m_mullion, col_arch, (bx, by, bh - 0.7), r=0.04, d=1.8, seg=6)
+            add_sphere(f"City_Beacon_{bi}", m_beacon_r, col_arch, (bx, by, bh + 0.25), r=0.075, seg=8, rings=6)
         cols_n = 3 if bw < 1.95 else 4
         col_step = (bw * 0.76) / cols_n
-        floors_n = int((bh - 3.2) / 1.15)
-        for fl in range(min(floors_n, 11)):
-            wz = 1.0 + fl * 1.12
-            if wz > bh - 2.6:
+        floors_n = int((bh - 3.0) / 1.05)
+        for fl in range(min(floors_n, 13)):
+            wz = 0.8 + fl * 1.05
+            if wz > bh - 2.4:
                 break
             for ci in range(cols_n):
-                if is_night and rng.random() < 0.42:
+                if rng.random() < 0.28:
                     continue
                 wx = bx - (bw * 0.38) + (ci + 0.5) * col_step
-                wmat = m_win_warm if rng.random() < 0.68 else m_win_cool
-                add_box(f"City_Win_{bi}_{fl}_{ci}", wmat, col_arch, (wx, by - bw * 0.455, wz), size=(col_step * 0.68, 0.04, 0.42))
+                wmat = m_win_warm if rng.random() < 0.62 else m_win_cool
+                add_box(f"City_Win_{bi}_{fl}_{ci}", wmat, col_arch, (wx, by - bw * 0.455, wz), size=(col_step * 0.68, 0.04, 0.40))
+
+    # Jalan layang / LRT viaduct di seberang gedung + tiang pancang terlihat dari jendela utara
+    add_box("City_ViaductDeck", m_bldg, col_arch, (0.0, 8.4, 0.35), size=(32.0, 1.4, 0.55), outline=OL_ARCH * 0.5, mat_outline=mat_out)
+    for px in range(-12, 13, 4):
+        add_box(f"City_ViaductPillar_{px}", m_bldg, col_arch, (float(px), 8.4, -1.2), size=(0.55, 0.65, 2.8))
+
+    # Background interior corner dressing (rak arsip tinggi & tanaman kantor di sudut kanan/kiri belakang)
+    add_box("Bg_TallCabinet_R", m_mullion, col_arch, (3.95, 4.15, 1.05), size=(0.88, 0.48, 2.10), bevel=0.015, outline=OL_ARCH, mat_outline=mat_out)
+    add_cyl("Bg_Pot_L", make_stylized_mat("Mat_Kantor_PotB", "#D6CFC2", tex_kind="ceramic_tile"), col_arch, (-4.15, 4.05, 0.28), r=0.22, r2=0.28, d=0.56, seg=12, outline=OL_ARCH, mat_outline=mat_out)
+    add_sphere("Bg_Plant_L", make_stylized_mat("Mat_Kantor_FoliageB", "#2D6A4F", tex_kind="foliage", hex_alt="#1B4332"), col_arch, (-4.15, 4.05, 0.92), scale=(0.38, 0.38, 0.52), seg=10, rings=7)
 
     # Exposed Ceiling HVAC Ducts + Diffusers + Metal Cable Tray + Sprinkler Pipe + Fluorescent Fixtures
     for dy in [-1.4, 0.8, 3.0]:

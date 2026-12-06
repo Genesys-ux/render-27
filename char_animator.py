@@ -361,6 +361,47 @@ def pose_limb_ik(rig, side, is_arm, target_in_parent, pole_dir, frame, end_rot=(
     key_rot(chain["end"], frame, end_rot)
 
 
+def _eval_vec(obj, attr_name, default_vec, frame):
+    val = list(default_vec)
+    ad = obj.animation_data
+    if ad and ad.action:
+        for fc in ad.action.fcurves:
+            if fc.data_path == attr_name and 0 <= fc.array_index < len(val):
+                val[fc.array_index] = fc.evaluate(float(frame))
+    return val
+
+
+def _eval_local_mat(obj, frame):
+    from mathutils import Euler
+    loc = _eval_vec(obj, "location", obj.location, frame)
+    rot = _eval_vec(obj, "rotation_euler", obj.rotation_euler, frame)
+    sc = _eval_vec(obj, "scale", obj.scale, frame)
+    mode = obj.rotation_mode if obj.rotation_mode in ("XYZ", "XZY", "YXZ", "YZX", "ZXY", "ZYX") else "XYZ"
+    m_t = Matrix.Translation(Vector(loc))
+    m_r = Euler(rot, mode).to_matrix().to_4x4()
+    m_s = Matrix.Diagonal((sc[0], sc[1], sc[2], 1.0))
+    return m_t @ m_r @ m_s
+
+
+def _eval_world_mat(obj, frame):
+    chain = []
+    cur = obj
+    while cur is not None:
+        chain.append(cur)
+        cur = cur.parent
+    m = Matrix.Identity(4)
+    for node in reversed(chain):
+        m = m @ node.matrix_parent_inverse @ _eval_local_mat(node, frame)
+    return m
+
+
+def pose_hand_to_world(rig, side, world_pt, pole_dir, frame, end_rot=(0.0, 0.0, 0.0)):
+    """Arahkan tangan langsung ke koordinat dunia 3D tepat pada prop (keyboard, gelas, HP, map)."""
+    m_torso = _eval_world_mat(rig["torso"], frame)
+    local_pt = m_torso.inverted() @ Vector(world_pt)
+    pose_limb_ik(rig, side, True, local_pt, pole_dir, frame, end_rot=end_rot)
+
+
 def set_pose_stand(rig, frame, slouch=0.0, arm_l=None, arm_r=None):
     """Postur berdiri natural dengan kaki menapak Z=0.023 dan lengan rileks."""
     bw = rig["bw"]
@@ -418,29 +459,50 @@ def apply_breathing_and_blinks(rig, f_start, f_end, rate=1.0, seed=0):
         key_loc(rig["head"], fi, (0.0, 0.0, 0.560 + dz))
 
 
-def animate_walk_cycle(rig, f_start, f_end, p_start, p_end, rot_z_start, rot_z_end=None, cycle_frames=18, stride=0.18, lift=0.075, backward=False):
-    """Siklus jalan 2-langkah asimetris bebas foot-sliding dengan ayunan lengan berlawanan."""
+def _shortest_angle_target(a0, a1):
+    """Kembalikan target sudut terdekat dari a0 agar rotasi Z tidak memutar >180 derajat."""
+    diff = (a1 - a0 + math.pi) % (2.0 * math.pi) - math.pi
+    return a0 + diff
+
+
+def animate_walk_cycle(rig, f_start, f_end, p_start, p_end, rot_z_start=None, rot_z_end=None, cycle_frames=16, stride=0.17, lift=0.075, backward=False, auto_face=True):
+    """Siklus jalan 2-langkah alami: otomatis menghadap arah langkah (kecuali backward=True), ayunan tumit & lengan."""
     bw = rig["bw"]
     p0, p1 = Vector(p_start), Vector(p_end)
-    rz1 = rot_z_start if rot_z_end is None else rot_z_end
+    delta = p1 - p0
+    horiz_len = math.hypot(delta.x, delta.y)
 
-    # Pastikan root bergerak mulus dari p_start -> p_end
+    if auto_face and not backward and horiz_len > 1e-4:
+        walk_rz = math.atan2(delta.x, -delta.y)
+    elif rot_z_start is not None:
+        walk_rz = rot_z_start
+    else:
+        walk_rz = rig["root"].rotation_euler.z
+
+    rz0 = walk_rz if rot_z_start is None else rot_z_start
+    walk_rz_near = _shortest_angle_target(rz0, walk_rz)
+    rz1 = walk_rz_near if rot_z_end is None else _shortest_angle_target(walk_rz_near, rot_z_end)
+
+    turn_f = min(6, max(2, (f_end - f_start) // 4))
     key_loc(rig["root"], f_start, p0)
-    key_rot(rig["root"], f_start, (0.0, 0.0, rot_z_start))
+    key_rot(rig["root"], f_start, (0.0, 0.0, rz0))
+    if abs(walk_rz_near - rz0) > 1e-3 and f_start + turn_f < f_end:
+        key_rot(rig["root"], f_start + turn_f, (0.0, 0.0, walk_rz_near))
+    if abs(rz1 - walk_rz_near) > 1e-3 and f_end - turn_f > f_start + turn_f:
+        key_rot(rig["root"], f_end - turn_f, (0.0, 0.0, walk_rz_near))
     key_loc(rig["root"], f_end, p1)
     key_rot(rig["root"], f_end, (0.0, 0.0, rz1))
 
     dir_sgn = -1.0 if backward else 1.0
     step_f = max(3, cycle_frames // 4)
     for f in range(f_start, f_end + 1, step_f):
-        t = (f - f_start) / max(1, (f_end - f_start))
-        # Ease-in-out pada siklus bob
         phase = ((f - f_start) / cycle_frames) * 2.0 * math.pi
         s_ph = math.sin(phase) * dir_sgn
         c_ph = math.cos(phase)
 
-        bob = abs(math.sin(phase)) * 0.028
-        key_loc(rig["pelvis"], f, (0.0, 0.0, 0.590 + bob))
+        bob = abs(math.sin(phase)) * 0.026
+        sway_x = 0.014 * math.sin(phase)
+        key_loc(rig["pelvis"], f, (sway_x, 0.0, 0.590 + bob))
         key_rot(rig["pelvis"], f, (0.0, 0.0, 0.05 * math.sin(phase)))
         key_rot(rig["torso"], f, (math.radians(8.0 if not backward else -6.0), 0.0, -0.06 * math.sin(phase)))
         key_rot(rig["head"], f, (math.radians(-4.0 if not backward else 4.0), 0.0, 0.04 * math.sin(phase)))
@@ -450,8 +512,10 @@ def animate_walk_cycle(rig, f_start, f_end, p_start, p_end, rot_z_start, rot_z_e
 
         lz_lift = max(0.0, math.cos(phase)) * lift
         rz_lift = max(0.0, -math.cos(phase)) * lift
-        pose_limb_ik(rig, "L", False, (-0.086, -stride * s_ph, -0.562 + lz_lift), (-0.12, -1.0, 0.0), f)
-        pose_limb_ik(rig, "R", False, (0.086, stride * s_ph, -0.562 + rz_lift), (0.12, -1.0, 0.0), f)
+        l_pitch = math.radians(14.0 * math.sin(phase) * dir_sgn)
+        r_pitch = math.radians(-14.0 * math.sin(phase) * dir_sgn)
+        pose_limb_ik(rig, "L", False, (-0.086, -stride * s_ph, -0.562 + lz_lift), (-0.12, -1.0, 0.0), f, end_rot=(l_pitch, 0.0, 0.0))
+        pose_limb_ik(rig, "R", False, (0.086, stride * s_ph, -0.562 + rz_lift), (0.12, -1.0, 0.0), f, end_rot=(r_pitch, 0.0, 0.0))
 
         # Ayunan lengan berlawanan kaki
         arm_sw = 0.16 * s_ph

@@ -155,19 +155,19 @@ Z_TORSO, TORSO_RX, TORSO_RY, TORSO_HZ = 0.855, 0.214, 0.212, 0.285
 # ====================================================================
 # 1B. BULLETPROOF 2.5D OUTLINE CONSTANTS & HELPERS (SHARED BY SCENES)
 # ====================================================================
-HEAD_OUTLINE_THICKNESS = 0.052
-HEAD_OUTLINE_MIN_FACTOR = 0.65
-HAIR_OUTLINE_THICKNESS = 0.046
-HAIR_OUTLINE_MIN_FACTOR = 0.68
-TORSO_OUTLINE_BASE = 0.030
-TORSO_OUTLINE_VAR = 0.024
+HEAD_OUTLINE_THICKNESS = 0.030
+HEAD_OUTLINE_MIN_FACTOR = 0.76
+HAIR_OUTLINE_THICKNESS = 0.028
+HAIR_OUTLINE_MIN_FACTOR = 0.78
+TORSO_OUTLINE_BASE = 0.017
+TORSO_OUTLINE_VAR = 0.012
 
 def compute_head_ink_weight(co):
-    """Variable-width ink weight for NG_Head with >=0.62 floor on all 3/4 face/cheek/chin edges."""
+    """Variable-width ink weight for NG_Head with >=0.74 floor on all 3/4 face/cheek/chin edges."""
     nz = max(-1.0, min(1.0, (co.z - Z_HEAD) / HEAD_RZ))
     ang = math.atan2(co.y, co.x)
     w = max(
-        0.62,
+        0.74,
         min(
             1.0,
             0.42
@@ -201,10 +201,10 @@ def compute_torso_outline_offset(co, normal, body_w=1.0):
     sz = max(-1.0, min(1.0, (co.z - Z_TORSO) / TORSO_HZ))
     ang = math.atan2(co.y, co.x)
     w = max(
-        0.62,
+        0.68,
         min(
             1.0,
-            0.60
+            0.68
             + 0.56 * (((1.0 - sz) * 0.5) ** 1.15)
             + (0.09 * math.sin(2.0 * ang - 0.4) + 0.06 * math.cos(3.0 * ang))
             * (0.35 + 0.65 * (1.0 - abs(sz))),
@@ -721,10 +721,10 @@ def build_character(preset_key, override=None, location=(0.0, 0.0, 0.0), rot_z=0
     col_rig.objects.link(root)
 
     # Materials
-    mat_outline = bpy.data.materials.get("Mat_Outline_Ink") or make_flat_mat("Mat_Outline_Ink", "#010102", backface_cull=True)
+    mat_outline = bpy.data.materials.get("Mat_Outline_Ink") or make_flat_mat("Mat_Outline_Ink", "#000000", backface_cull=True)
     mat_holdout = bpy.data.materials.get("Mat_Torso_Holdout") or make_holdout_mat("Mat_Torso_Holdout")
     mat_holdout_cull = bpy.data.materials.get("Mat_Torso_Outline_Holdout") or make_holdout_mat("Mat_Torso_Outline_Holdout", backface_cull=True)
-    mat_ink = bpy.data.materials.get("Mat_Ink_Black") or make_flat_mat("Mat_Ink_Black", "#010102")
+    mat_ink = bpy.data.materials.get("Mat_Ink_Black") or make_flat_mat("Mat_Ink_Black", "#000000")
     mat_seam_dark = bpy.data.materials.get("Mat_Seam") or make_flat_mat("Mat_Seam", "#170507")
     mat_white_flat = bpy.data.materials.get("Mat_White_Flat") or make_flat_mat("Mat_White_Flat", "#FFFFFF")
 
@@ -931,7 +931,7 @@ def build_character(preset_key, override=None, location=(0.0, 0.0, 0.0), rot_z=0
                 rad = (p - hc_vec).normalized()
                 a = i / H_NU * 2.0 * math.pi - math.pi
                 back_blend = max(0.0, min(1.0, (abs(a) - 1.15) / 0.40))
-                ef_front = min(1.0, (j / 3.0) ** 1.15)
+                ef_front = min(1.0, (j / 2.0) ** 1.0)
                 ef_back = min(1.0, ((j + 0.8) / 3.0) ** 1.1)
                 ef = ef_front * (1.0 - back_blend) + ef_back * back_blend
                 ht = max(0.0, 1.0 - max(0.0, (p.z - Z_HEAD) / HEAD_RZ - 0.18) * 0.65)
@@ -1756,9 +1756,12 @@ def convert_materials_for_cycles_cel(scene):
                 ink_mask = n.new("ShaderNodeMath"); ink_mask.operation = "MULTIPLY"
                 l.new(lp.outputs["Is Camera Ray"], ink_mask.inputs[0])
                 l.new(inv_bf.outputs["Value"], ink_mask.inputs[1])
+                ink_bin = n.new("ShaderNodeMath"); ink_bin.operation = "GREATER_THAN"
+                ink_bin.inputs[1].default_value = 0.5
+                l.new(ink_mask.outputs["Value"], ink_bin.inputs[0])
                 transp = n.new("ShaderNodeBsdfTransparent")
                 mix_sh = n.new("ShaderNodeMixShader")
-                l.new(ink_mask.outputs["Value"], mix_sh.inputs["Fac"])
+                l.new(ink_bin.outputs["Value"], mix_sh.inputs["Fac"])
                 l.new(transp.outputs["BSDF"], mix_sh.inputs[1])
                 l.new(orig_sock, mix_sh.inputs[2])
                 l.new(mix_sh.outputs["Shader"], out_node.inputs["Surface"])

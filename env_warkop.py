@@ -1374,6 +1374,63 @@ def build_env_warkop(scene=None):
         bobj = add_sphere(f"Warkop_BokehOrb_{bi}", bmat, col_dyn, (bx, by, bz), r=br, seg=12, rings=8)
         bobj.visible_shadow = False
 
+    # Rich Opposite Streetscape & Night Jakarta Skyline (menghilangkan area latar kosong gelap!)
+    m_ruko_wall_a = make_stylized_mat("Mat_Warkop_RukoA", "#334155", tex_kind="plaster_peel", hex_alt="#1E293B")
+    m_ruko_wall_b = make_stylized_mat("Mat_Warkop_RukoB", "#3F3733", tex_kind="concrete_office", hex_alt="#292524")
+    m_ruko_shutter = make_stylized_mat("Mat_Warkop_Shutter", "#475569", tex_kind="metal_brushed", hex_alt="#334155")
+    m_sign_amber = make_emissive_mat("Mat_Warkop_SignAmber", "#F59E0B", strength=2.8)
+    m_sign_cyan = make_emissive_mat("Mat_Warkop_SignCyan", "#38BDF8", strength=2.6)
+    m_sign_red = make_emissive_mat("Mat_Warkop_SignRed", "#F87171", strength=2.8)
+    m_sign_green = make_emissive_mat("Mat_Warkop_SignGreen", "#34D399", strength=2.5)
+    m_win_warm = make_emissive_mat("Mat_Warkop_BgWinWarm", "#FDE68A", strength=1.8)
+    m_sky_bldg = make_stylized_mat("Mat_Warkop_BgSky", "#0F172A", tex_kind="concrete_office", hex_alt="#020617")
+    m_bg_bark = make_stylized_mat("Mat_Warkop_BgBark", "#3B281E", tex_kind="wood_plank")
+    m_bg_leaf = make_stylized_mat("Mat_Warkop_BgLeaf", "#14532D", tex_kind="foliage", hex_alt="#052E16")
+
+    # Trotoar seberang jalan (Y=-5.2..-6.4) & 6 Ruko 2 lantai Indonesia (Y=-7.8)
+    add_box("Warkop_OppCurb", m_ruko_shutter, col_l3, (0.0, -5.6, 0.08), size=(30.0, 2.2, 0.16))
+    ruko_signs = [m_sign_amber, m_sign_cyan, m_sign_red, m_sign_green, m_sign_amber, m_sign_cyan]
+    for ri in range(6):
+        rx = -10.5 + ri * 4.2
+        ry = -8.2
+        rh = 5.6 + (ri % 2) * 0.9
+        rmat = m_ruko_wall_a if ri % 2 == 0 else m_ruko_wall_b
+        add_box(f"BgRuko_Body_{ri}", rmat, col_l3, (rx, ry, rh * 0.5), size=(3.95, 3.2, rh), outline=OL_ARCH * 0.7, mat_outline=mat_out)
+        add_box(f"BgRuko_Shutter_{ri}", m_ruko_shutter, col_l3, (rx, ry + 1.56, 1.35), size=(3.2, 0.10, 2.4))
+        add_box(f"BgRuko_Awning_{ri}", m_ruko_wall_b, col_l3, (rx, ry + 1.95, 2.75), (-0.22, 0.0, 0.0), size=(3.85, 0.85, 0.10))
+        add_box(f"BgRuko_Sign_{ri}", ruko_signs[ri], col_l3, (rx, ry + 1.72, 3.22), size=(2.6, 0.14, 0.54))
+        for wx_off in [-0.95, 0.95]:
+            add_box(f"BgRuko_Win_{ri}_{wx_off:+.2f}", m_win_warm if (ri + int(wx_off > 0)) % 2 == 0 else m_sign_cyan, col_l3, (rx + wx_off, ry + 1.61, 4.35), size=(0.95, 0.06, 0.85))
+        if ri < 5:
+            tx = rx + 2.1
+            add_cyl(f"BgRoadTree_Trunk_{ri}", m_bg_bark, col_l3, (tx, -5.1, 1.3), r=0.11, d=2.6, seg=7)
+            add_sphere(f"BgRoadTree_Leaf_{ri}", m_bg_leaf, col_l3, (tx, -5.1, 2.9), scale=(0.82, 0.82, 1.05), seg=9, rings=6)
+
+    # 3 Lampu jalan trotoar seberang (Y=-4.7)
+    for sx in [-6.2, 0.0, 6.2]:
+        add_cyl(f"OppLamp_Post_{sx:+.1f}", m_iron_dark, col_l3, (sx, -4.75, 2.2), r=0.055, d=4.4, seg=8)
+        add_box(f"OppLamp_Arm_{sx:+.1f}", m_iron_dark, col_l3, (sx, -4.45, 4.3), (0.15, 0.0, 0.0), size=(0.06, 0.72, 0.06))
+        add_box(f"OppLamp_Glow_{sx:+.1f}", m_headlight, col_l3, (sx, -4.15, 4.22), size=(0.18, 0.28, 0.05))
+
+    # 12 Gedung pencakar langit malam jauh (Y=-16..-26) dengan jendela menyala + suar merah atap
+    rng_bg = random.Random(404)
+    for gi in range(12):
+        gx = -16.5 + gi * 3.0 + rng_bg.uniform(-0.3, 0.3)
+        gy = -16.5 - (gi % 3) * 4.0
+        gh = rng_bg.uniform(11.0, 22.0)
+        gw = rng_bg.uniform(2.2, 3.4)
+        add_box(f"BgSky_Tower_{gi}", m_sky_bldg, col_l3, (gx, gy, gh * 0.5), size=(gw, gw * 0.9, gh))
+        add_sphere(f"BgSky_Beacon_{gi}", m_sign_red, col_l3, (gx, gy, gh + 0.4), r=0.10, seg=6, rings=5)
+        for wf in range(3, int(gh) - 1, 2):
+            if rng_bg.random() < 0.65:
+                add_box(f"BgSky_Win_{gi}_{wf}", m_win_warm if rng_bg.random() < 0.7 else m_sign_cyan, col_l3, (gx + rng_bg.uniform(-0.4, 0.4), gy + gw * 0.455, float(wf)), size=(gw * 0.55, 0.05, 0.35))
+
+    # Dinding kios/ruko pengapit kiri & kanan tenda Warkop (X=-5.4 & X=+5.4) agar tidak hitam kosong di pinggir frame
+    for side_tag, sx in [("L", -5.2), ("R", 5.2)]:
+        add_box(f"SideKiosk_Wall_{side_tag}", m_ruko_wall_b, col_l2, (sx, 2.2, 1.9), size=(2.6, 3.6, 3.8), outline=OL_ARCH * 0.7, mat_outline=mat_out)
+        add_box(f"SideKiosk_Shutter_{side_tag}", m_ruko_shutter, col_l2, (sx, 0.36, 1.35), size=(2.1, 0.08, 2.3))
+        add_box(f"SideKiosk_Sign_{side_tag}", m_sign_amber if side_tag == "L" else m_sign_cyan, col_l2, (sx, 0.34, 2.85), size=(1.7, 0.10, 0.42))
+
     # ================================================================
     # 4. L3_MICROCLUTTER — Gerimis Halus, Riak Genangan Tipis, Daun Basah
     # ================================================================
