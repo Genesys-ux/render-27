@@ -209,7 +209,7 @@ def _isolate_translucent_fx(scene, cols):
         fx_col = bpy.data.collections.new("Col_Env_FX")
         scene.collection.children.link(fx_col)
 
-    fx_keywords = ("GodRay", "SunBeam", "WinGlass", "RainStreak", "PuddleRipple", "WaterDrop", "BokehOrb")
+    fx_keywords = ("GodRay", "SunBeam", "WinGlass", "FrostTop", "RainStreak", "PuddleRipple", "WaterDrop", "BokehOrb")
     fx_mat_keys = ("Mat_GodRay", "Mat_Warkop_Rain", "Mat_Warkop_Ripple", "Mat_Bokeh")
     for ob in list(bpy.data.objects):
         mat_hit = False
@@ -277,16 +277,16 @@ def build_act1_kost(scene, samples=10):
     sweat = add_sweat_drop(bima["head"], cols["Col_Head"])
 
     # --- SCENE 1 (F1-F192): Kamar Kost Hook ---
-    # Bima berbaring telentang tepat di atas kasur & bantal (kaki X=-0.42, kepala di bantal X=+0.98)
+    # Bima berbaring telentang tepat di atas kasur (bebas guling Y=0.86, Z=0.78) hingga selesai tepuk HP (F122)
     key_scale(bima["back"], 1, (0.001, 0.001, 0.001))
-    key_scale(bima["back"], 122, (0.001, 0.001, 0.001))
+    key_scale(bima["back"], 124, (0.001, 0.001, 0.001))
     key_scale(bima["back"], 136, (1.0, 1.0, 1.0))
 
     bima_root.rotation_mode = "XYZ"
-    key_loc(bima_root, 1, (-0.42, 0.96, 0.76))
-    key_rot(bima_root, 1, (math.radians(-85.0), 0.0, math.radians(-90.0)))
-    key_loc(bima_root, 114, (-0.42, 0.96, 0.76))
-    key_rot(bima_root, 114, (math.radians(-85.0), 0.0, math.radians(-90.0)))
+    key_loc(bima_root, 1, (-0.36, 0.86, 0.78))
+    key_rot(bima_root, 1, (math.radians(-87.0), 0.0, math.radians(-90.0)))
+    key_loc(bima_root, 122, (-0.36, 0.86, 0.78))
+    key_rot(bima_root, 122, (math.radians(-87.0), 0.0, math.radians(-90.0)))
 
     # Geser Kost_SunBeam sedikit ke atas-belakang agar tidak menyelimuti tubuh Bima dengan kabut putih berlebih
     for sb_name in ("Kost_SunBeam_1", "Kost_SunBeam_2"):
@@ -325,24 +325,32 @@ def build_act1_kost(scene, samples=10):
         key_scale(phone_scr, 119, (0.01, 0.01, 0.01))
 
     set_pose_stand(bima, 1, slouch=0.2)
-    set_pose_stand(bima, 108, slouch=0.2)
-    pose_limb_ik(bima, "R", True, (0.28, -0.22, 0.38), (0.6, 0.8, 0.0), 114)
+    set_pose_stand(bima, 110, slouch=0.2)
+    pose_limb_ik(bima, "L", False, (-0.09, -0.06, -0.545), (-0.15, -1.0, 0.0), 1)
+    pose_limb_ik(bima, "R", False, (0.09, -0.06, -0.545), (0.15, -1.0, 0.0), 1)
+    pose_limb_ik(bima, "L", False, (-0.09, -0.06, -0.545), (-0.15, -1.0, 0.0), 122)
+    pose_limb_ik(bima, "R", False, (0.09, -0.06, -0.545), (0.15, -1.0, 0.0), 122)
+    pose_limb_ik(bima, "R", True, (0.28, -0.22, 0.36), (0.6, 0.8, 0.0), 114)
     pose_limb_ik(bima, "R", True, (0.24, -0.34, 0.06), (0.6, 0.8, 0.0), 118)
-    pose_limb_ik(bima, "R", True, (0.24, -0.05, 0.04), (0.55, 0.85, 0.0), 126)
+    pose_limb_ik(bima, "R", True, (0.24, -0.08, 0.08), (0.55, 0.85, 0.0), 122)
 
-    # Bangun & turun dari kasur ke samping selatan (Y=0.28, bebas tepi kasur)
-    key_loc(bima_root, 134, (0.10, 0.26, 0.0))
-    key_rot(bima_root, 134, (0.0, 0.0, math.radians(78.0)))
-    set_pose_stand(bima, 134, slouch=0.9)
+    # Duduk di tepi selatan kasur lalu berdiri turun ke lantai (bebas guling & bebas tembus)
+    key_loc(bima_root, 128, (0.14, 0.44, 0.0))
+    key_rot(bima_root, 128, (0.0, 0.0, math.radians(12.0)))
+    set_pose_sit(bima, 128, seat_h=0.51, lean_x_deg=12.0)
 
-    # Berjalan menuju pintu 03 yang terbuka (F136-F192)
+    key_loc(bima_root, 136, (0.10, 0.24, 0.0))
+    key_rot(bima_root, 136, (0.0, 0.0, math.radians(78.0)))
+    set_pose_stand(bima, 136, slouch=0.8)
+
+    # Berjalan menuju pintu 03 yang terbuka (F138-F194)
     door_piv = info.get("door_pivot")
     if door_piv:
         key_rot(door_piv, 1, (0.0, 0.0, math.radians(-18.0)))
         key_rot(door_piv, 155, (0.0, 0.0, math.radians(-18.0)))
         key_rot(door_piv, 182, (0.0, 0.0, math.radians(-92.0)))
 
-    animate_walk_cycle(bima, 138, 166, (0.10, 0.26, 0.0), (-1.15, -0.95, 0.0), math.radians(72.0), math.radians(90.0), cycle_frames=16, stride=0.17)
+    animate_walk_cycle(bima, 138, 166, (0.10, 0.24, 0.0), (-1.15, -0.95, 0.0), math.radians(72.0), math.radians(90.0), cycle_frames=16, stride=0.17)
     animate_walk_cycle(bima, 167, 194, (-1.15, -0.95, 0.0), (-1.86, -0.78, 0.0), math.radians(90.0), math.radians(-115.0), cycle_frames=14, stride=0.16)
 
     # Kipas angin berputar kontinu sepanjang Act 1
@@ -437,9 +445,15 @@ def build_act2_kantor(scene, samples=10):
     cols = setup_4layer_3d_compositor(scene, env_collections=[info["root_col"]], composite_env_pass=True)
     cam, tgt = setup_camera_rig(scene)
 
-    # 1. Karakter: Bima duduk di meja, Dina meluncur di kursi, Pak Hendra + 2 NPC aktif (Raka A & B)
-    bima_root = build_character("bima", location=(-1.60, 1.02, 0.0), rot_z=math.radians(150.0), collections=cols, single_layer_3d=False)
+    # 1. Karakter: Bima duduk di meja (tanpa ransel menembus sandaran), Dina meluncur di kursi, Pak Hendra + 2 NPC aktif
+    bima_root = build_character("bima", location=(-1.58, 0.94, 0.0), rot_z=math.radians(154.0), collections=cols, single_layer_3d=False)
     bima = rig_character_25d(bima_root, "bima", cols)
+    key_scale(bima["back"], 433, (0.001, 0.001, 0.001))
+    key_scale(bima["back"], 1152, (0.001, 0.001, 0.001))
+    bima_chair = info.get("bima_chair")
+    if bima_chair:
+        bima_chair.location = Vector((-1.60, 0.90, 0.0))
+        bima_chair.rotation_euler = (0.0, 0.0, math.radians(-26.0))
 
     dina_root = build_character("dina", location=(-3.10, 0.70, 0.0), rot_z=math.radians(-135.0), collections=cols, single_layer_3d=False)
     dina = rig_character_25d(dina_root, "dina", cols)
@@ -476,8 +490,8 @@ def build_act2_kantor(scene, samples=10):
             key_scale(sp, f_up + 22, (0.001, 0.001, 0.001))
 
     # --- SCENE 3 (F433-F840): Bima mengetik, Dina slide, Pak Hendra revisi ---
-    # Bima duduk mengetik cepat
-    set_pose_sit(bima, 433, seat_h=0.45, lean_x_deg=12.0, arm_l=(-0.15, -0.32, 0.22), arm_r=(0.15, -0.32, 0.22))
+    # Bima duduk mengetik cepat (pelvis presisi di atas bantalan kursi seat_h=0.48)
+    set_pose_sit(bima, 433, seat_h=0.48, lean_x_deg=12.0, arm_l=(-0.15, -0.32, 0.22), arm_r=(0.15, -0.32, 0.22))
     for f in range(440, 520, 6):
         dz = 0.028 if (f // 6) % 2 == 0 else -0.01
         pose_limb_ik(bima, "L", True, (-0.14, -0.33, 0.22 + dz), (-0.5, 0.85, -0.2), f)
@@ -492,20 +506,23 @@ def build_act2_kantor(scene, samples=10):
         key_scale(st_obj, f0 + 4, (1.22, 1.22, 1.22))
         key_scale(st_obj, f0 + 8, (1.0, 1.0, 1.0))
 
-    # Dina duduk di dina_chair lalu meluncur ke samping kiri Bima sehingga tampak jelas (F508-F534)
+    # Dina duduk di dina_chair lalu meluncur ke samping kiri Bima (tidak menghalangi foreground malam)
     dina_chair = info.get("dina_chair")
-    set_pose_sit(dina, 433, seat_h=0.45, lean_x_deg=18.0, arm_l=(-0.18, -0.26, 0.24), arm_r=(0.20, -0.34, 0.28))
+    set_pose_sit(dina, 433, seat_h=0.48, lean_x_deg=18.0, arm_l=(-0.18, -0.26, 0.24), arm_r=(0.20, -0.34, 0.28))
     key_loc(dina_root, 505, (-3.10, 0.70, 0.0))
     key_rot(dina_root, 505, (0.0, 0.0, math.radians(-140.0)))
-    key_loc(dina_root, 528, (-2.26, 0.74, 0.0))
+    key_loc(dina_root, 528, (-2.44, 0.96, 0.0))
     key_rot(dina_root, 528, (0.0, 0.0, math.radians(-142.0)))
-    key_loc(dina_root, 535, (-2.30, 0.72, 0.0))  # Overshoot kursi beroda!
+    key_loc(dina_root, 535, (-2.48, 0.94, 0.0))  # Overshoot kursi beroda!
     if dina_chair:
         key_loc(dina_chair, 505, (-3.10, 0.70, 0.0))
         key_rot(dina_chair, 505, (0.0, 0.0, math.radians(-22.0)))
-        key_loc(dina_chair, 528, (-2.26, 0.74, 0.0))
-        key_rot(dina_chair, 528, (0.0, 0.0, math.radians(40.0)))
-        key_loc(dina_chair, 535, (-2.30, 0.72, 0.0))
+        key_loc(dina_chair, 528, (-2.44, 0.96, 0.0))
+        key_rot(dina_chair, 528, (0.0, 0.0, math.radians(38.0)))
+        key_loc(dina_chair, 535, (-2.48, 0.94, 0.0))
+        key_loc(dina_chair, 845, (-2.48, 0.94, 0.0))
+        key_loc(dina_chair, 865, (-3.05, 1.15, 0.0))
+        key_rot(dina_chair, 865, (0.0, 0.0, math.radians(-12.0)))
     animate_mouth_chatter(dina, 515, 575, step=3, amp=0.55)
     for fi in range(525, 575, 8):
         pose_limb_ik(dina, "R", True, (0.18, -0.36, 0.28 + (0.06 if (fi // 8) % 2 == 0 else -0.02)), (0.5, 0.85, 0.0), fi)
@@ -528,17 +545,17 @@ def build_act2_kantor(scene, samples=10):
     pose_limb_ik(hendra, "L", True, (-0.22, -0.08, 0.04), (-0.5, 0.85, 0.0), 680)
     animate_mouth_chatter(hendra, 615, 675, step=4, amp=0.45)
 
-    set_pose_sit(bima, 648, seat_h=0.45, lean_x_deg=14.0)
-    key_loc(bima["pelvis"], 656, (0.0, 0.0, 0.28))
-    key_loc(bima["pelvis"], 663, (0.0, 0.0, 0.31))
-    key_loc(bima["pelvis"], 669, (0.0, 0.0, 0.26))
-    set_pose_sit(bima, 700, seat_h=0.42, lean_x_deg=24.0, arm_l=(-0.18, -0.25, 0.15), arm_r=(0.18, -0.25, 0.15))
+    set_pose_sit(bima, 648, seat_h=0.48, lean_x_deg=14.0)
+    key_loc(bima["pelvis"], 656, (0.0, 0.0, 0.48))
+    key_loc(bima["pelvis"], 663, (0.0, 0.0, 0.50))
+    key_loc(bima["pelvis"], 669, (0.0, 0.0, 0.47))
+    set_pose_sit(bima, 700, seat_h=0.48, lean_x_deg=22.0, arm_l=(-0.18, -0.25, 0.15), arm_r=(0.18, -0.25, 0.15))
 
     # NPC aktif bekerja lalu pulang saat sore (F841-F910)
-    set_pose_sit(npc1, 433, seat_h=0.45)
+    set_pose_sit(npc1, 433, seat_h=0.48)
     animate_walk_cycle(npc2, 433, 560, (3.20, -1.65, 0.0), (1.80, -0.30, 0.0), math.radians(55.0), cycle_frames=18, stride=0.17)
     animate_walk_cycle(npc2, 855, 920, (1.80, -0.30, 0.0), (4.20, -2.50, 0.0), math.radians(-125.0), cycle_frames=14, stride=0.18)
-    animate_walk_cycle(dina, 845, 905, (-2.24, 0.88, 0.0), (-0.40, -2.60, 0.0), math.radians(150.0), cycle_frames=12, stride=0.16)
+    animate_walk_cycle(dina, 845, 905, (-2.48, 0.94, 0.0), (-0.40, -2.60, 0.0), math.radians(150.0), cycle_frames=12, stride=0.16)
     animate_walk_cycle(hendra, 780, 860, (-1.10, 0.56, 0.0), (3.80, -2.40, 0.0), math.radians(-120.0), cycle_frames=16, stride=0.18)
     animate_walk_cycle(npc1, 860, 930, (2.20, 0.75, 0.0), (4.40, -2.30, 0.0), math.radians(-130.0), cycle_frames=14, stride=0.18)
 
@@ -656,12 +673,12 @@ def build_act3_warkop(scene, samples=10):
     cols = setup_4layer_3d_compositor(scene, env_collections=[info["root_col"]], composite_env_pass=True)
     cam, tgt = setup_camera_rig(scene)
 
-    # 1. Karakter: Bima duduk melamun di bangku kayu (Z=0.14 trotoar, tinggi bangku 0.40 di atas trotoar)
-    bima_root = build_character("bima", location=(-0.38, 0.62, 0.14), rot_z=math.radians(-162.0), collections=cols, single_layer_3d=False)
+    # 1. Karakter: Bima duduk melamun di atas bangku kayu (Z=0.14 trotoar, tinggi papan bangku 0.40 di atas trotoar)
+    bima_root = build_character("bima", location=(-0.38, 0.65, 0.14), rot_z=math.radians(-168.0), collections=cols, single_layer_3d=False)
     bima = rig_character_25d(bima_root, "bima", cols)
 
-    # Mas Agung di balik meja sambil menyiapkan kopi
-    agung_root = build_character("mas_agung", location=(0.35, 1.98, 0.14), rot_z=math.radians(8.0), collections=cols, single_layer_3d=False)
+    # Mas Agung di balik meja (tanpa prop gelas permanen ganda agar tidak menembus meja saat meletakkan kopi)
+    agung_root = build_character("mas_agung", location=(0.35, 1.98, 0.14), rot_z=math.radians(8.0), override={"handprop": "none"}, collections=cols, single_layer_3d=False)
     agung = rig_character_25d(agung_root, "mas_agung", cols)
 
     bat = build_holo_battery(cols["Col_Head"])
@@ -688,8 +705,8 @@ def build_act3_warkop(scene, samples=10):
     pisang_piv = _group_objects_under_pivot("Serving_Pisang_Pivot", pisang_names, col_l1, (0.04, 1.26, 0.860))
 
     # --- SCENE 5 (F1153-F1512): Gerimis, Lalu Lintas Malam, Mas Agung Menyajikan Kopi ---
-    # Bima melamun bertopang bahu di bangku
-    set_pose_sit(bima, 1153, seat_h=0.40, lean_x_deg=18.0, arm_l=(-0.18, -0.28, 0.14), arm_r=(0.18, -0.28, 0.14))
+    # Bima melamun bertopang bahu di bangku (pelvis Z=0.44 lokal -> duduk rapi di atas papan Z=0.40)
+    set_pose_sit(bima, 1153, seat_h=0.40, lean_x_deg=16.0, arm_l=(-0.18, -0.28, 0.18), arm_r=(0.18, -0.28, 0.18))
 
     # Kopi & pisang awalnya di sisi Mas Agung, lalu diletakkan mulus ke meja Bima (klak! F1310 & F1335)
     key_loc(kopi_piv, 1153, (0.20, 1.85, 0.96))
@@ -702,19 +719,19 @@ def build_act3_warkop(scene, samples=10):
     key_loc(pisang_piv, 1332, (0.04, 1.26, 0.92))
     key_loc(pisang_piv, 1335, (0.04, 1.26, 0.860))
 
-    # Mas Agung melangkah tenang ke belakang meja, meletakkan sajian & menepuk meja pelan (F1385, F1402)
+    # Mas Agung melangkah tenang di balik meja (Y>=1.92 bebas apron meja Y=1.51), meletakkan sajian & menepuk meja (tangan Z>=0.18 di atas Z=0.86)
     set_pose_stand(agung, 1153)
-    animate_walk_cycle(agung, 1265, 1305, (0.35, 1.98, 0.14), (-0.08, 1.78, 0.14), math.radians(12.0), math.radians(-40.0), cycle_frames=20, stride=0.14)
-    set_pose_stand(agung, 1310, arm_l=(-0.20, -0.34, 0.24), arm_r=(0.14, -0.34, 0.24))
-    set_pose_stand(agung, 1340, arm_l=(-0.22, -0.28, 0.22), arm_r=(0.22, -0.18, 0.12))
+    animate_walk_cycle(agung, 1265, 1305, (0.35, 1.98, 0.14), (-0.10, 1.92, 0.14), math.radians(12.0), math.radians(-30.0), cycle_frames=20, stride=0.14)
+    set_pose_stand(agung, 1310, arm_l=(-0.20, -0.32, 0.26), arm_r=(0.14, -0.32, 0.26))
+    set_pose_stand(agung, 1340, arm_l=(-0.22, -0.28, 0.24), arm_r=(0.22, -0.18, 0.20))
     # Tepuk meja lembut 2x
-    pose_limb_ik(agung, "L", True, (-0.22, -0.32, 0.26), (-0.4, 0.85, 0.0), 1378)
-    pose_limb_ik(agung, "L", True, (-0.22, -0.34, 0.14), (-0.4, 0.85, 0.0), 1385)
-    pose_limb_ik(agung, "L", True, (-0.22, -0.32, 0.24), (-0.4, 0.85, 0.0), 1394)
-    pose_limb_ik(agung, "L", True, (-0.22, -0.34, 0.14), (-0.4, 0.85, 0.0), 1402)
-    pose_limb_ik(agung, "L", True, (-0.24, -0.06, 0.05), (-0.5, 0.85, 0.0), 1420)
-    animate_walk_cycle(agung, 1430, 1480, (-0.08, 1.78, 0.14), (0.38, 1.92, 0.14), math.radians(-40.0), math.radians(-22.0), cycle_frames=22, stride=0.14)
-    set_pose_stand(agung, 1485, arm_l=(-0.24, -0.06, 0.06), arm_r=(0.24, -0.18, 0.22))
+    pose_limb_ik(agung, "L", True, (-0.22, -0.32, 0.28), (-0.4, 0.85, 0.0), 1378)
+    pose_limb_ik(agung, "L", True, (-0.22, -0.34, 0.18), (-0.4, 0.85, 0.0), 1385)
+    pose_limb_ik(agung, "L", True, (-0.22, -0.32, 0.28), (-0.4, 0.85, 0.0), 1394)
+    pose_limb_ik(agung, "L", True, (-0.22, -0.34, 0.18), (-0.4, 0.85, 0.0), 1402)
+    pose_limb_ik(agung, "L", True, (-0.24, -0.06, 0.12), (-0.5, 0.85, 0.0), 1420)
+    animate_walk_cycle(agung, 1430, 1480, (-0.10, 1.92, 0.14), (0.38, 1.96, 0.14), math.radians(-30.0), math.radians(-22.0), cycle_frames=22, stride=0.14)
+    set_pose_stand(agung, 1485, arm_l=(-0.24, -0.06, 0.12), arm_r=(0.24, -0.18, 0.24))
 
     # --- SCENE 6 (F1513-F1800): Menyeruput Kopi -> Recharge 15% -> Senyum Tulus -> Fade to Black ---
     # Bima mengangkat gelas kopi & menyeruput pelan (F1522-F1578)

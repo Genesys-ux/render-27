@@ -155,19 +155,19 @@ Z_TORSO, TORSO_RX, TORSO_RY, TORSO_HZ = 0.855, 0.214, 0.212, 0.285
 # ====================================================================
 # 1B. BULLETPROOF 2.5D OUTLINE CONSTANTS & HELPERS (SHARED BY SCENES)
 # ====================================================================
-HEAD_OUTLINE_THICKNESS = 0.048
-HEAD_OUTLINE_MIN_FACTOR = 0.45
-HAIR_OUTLINE_THICKNESS = 0.038
-HAIR_OUTLINE_MIN_FACTOR = 0.45
-TORSO_OUTLINE_BASE = 0.026
+HEAD_OUTLINE_THICKNESS = 0.052
+HEAD_OUTLINE_MIN_FACTOR = 0.62
+HAIR_OUTLINE_THICKNESS = 0.044
+HAIR_OUTLINE_MIN_FACTOR = 0.62
+TORSO_OUTLINE_BASE = 0.030
 TORSO_OUTLINE_VAR = 0.024
 
 def compute_head_ink_weight(co):
-    """Variable-width ink weight for NG_Head with >=0.45 floor on all 3/4 face/cheek/chin edges."""
+    """Variable-width ink weight for NG_Head with >=0.62 floor on all 3/4 face/cheek/chin edges."""
     nz = max(-1.0, min(1.0, (co.z - Z_HEAD) / HEAD_RZ))
     ang = math.atan2(co.y, co.x)
     w = max(
-        0.45,
+        0.62,
         min(
             1.0,
             0.42
@@ -190,21 +190,21 @@ def compute_hair_ink_weight(co, ring_idx, h_nu):
     ang = math.atan2(co.y, co.x)
     bw_ink = 0.10 * math.sin(2 * ang + 0.8) + 0.06 * math.cos(4 * ang)
     ef = min(1.0, max(0.0, (ring_idx - 2) - 0.5) / 3.5)
-    return max(0.0, min(1.0, ef * max(0.42, 0.44 + 0.54 * ht + bw_ink)))
+    return max(0.0, min(1.0, ef * max(0.62, 0.62 + 0.36 * ht + bw_ink)))
 
 def compute_torso_outline_offset(co, normal, body_w=1.0):
     """
     Bulletproof torso outline extrusion:
-    - Minimum floor w>=0.45 -> >=0.037m radial thickness at shoulders (clears all <=0.012m outfit bands).
+    - Minimum floor w>=0.62 -> >=0.045m radial thickness at shoulders (clears all <=0.012m outfit bands).
     - NEVER tapers X/Y radially at shoulders; only clamps Z at the very top pole (sz>0.80) so chin never pokes.
     """
     sz = max(-1.0, min(1.0, (co.z - Z_TORSO) / TORSO_HZ))
     ang = math.atan2(co.y, co.x)
     w = max(
-        0.45,
+        0.62,
         min(
             1.0,
-            0.44
+            0.60
             + 0.56 * (((1.0 - sz) * 0.5) ** 1.15)
             + (0.09 * math.sin(2.0 * ang - 0.4) + 0.06 * math.cos(3.0 * ang))
             * (0.35 + 0.65 * (1.0 - abs(sz))),
@@ -721,7 +721,7 @@ def build_character(preset_key, override=None, location=(0.0, 0.0, 0.0), rot_z=0
     col_rig.objects.link(root)
 
     # Materials
-    mat_outline = bpy.data.materials.get("Mat_Outline_Ink") or make_flat_mat("Mat_Outline_Ink", "#070708", backface_cull=True)
+    mat_outline = bpy.data.materials.get("Mat_Outline_Ink") or make_flat_mat("Mat_Outline_Ink", "#040406", backface_cull=True)
     mat_holdout = bpy.data.materials.get("Mat_Torso_Holdout") or make_holdout_mat("Mat_Torso_Holdout")
     mat_holdout_cull = bpy.data.materials.get("Mat_Torso_Outline_Holdout") or make_holdout_mat("Mat_Torso_Outline_Holdout", backface_cull=True)
     mat_ink = bpy.data.materials.get("Mat_Ink_Black") or make_flat_mat("Mat_Ink_Black", "#080809")

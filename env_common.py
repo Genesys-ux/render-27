@@ -626,6 +626,12 @@ def convert_env_for_cycles_toon(scene, samples=20, keep_transparent=False):
     scene.cycles.transparent_max_bounces = 16
     scene.render.film_transparent = bool(keep_transparent)
 
+    # Nonaktifkan OIDN denoiser pada layer 2.5D karakter murni agar garis outline ink tetap tajam
+    pure_2d_layers = {"VL_Torso_Outline", "VL_Limbs_And_Back", "VL_Head"}
+    for vl in scene.view_layers:
+        if hasattr(vl, "cycles") and hasattr(vl.cycles, "use_denoising"):
+            vl.cycles.use_denoising = vl.name not in pure_2d_layers
+
     for mat in bpy.data.materials:
         if not mat.use_nodes or not mat.node_tree:
             continue
@@ -777,6 +783,12 @@ def prepare_cycles_render(scene, samples=20, keep_transparent=False, sun_obj=Non
     scene.cycles.glossy_bounces = 2
     scene.cycles.transparent_max_bounces = 16
     scene.render.film_transparent = bool(keep_transparent)
+
+    # Nonaktifkan OIDN denoiser pada layer 2.5D karakter murni agar garis outline ink tetap tajam
+    pure_2d_layers = {"VL_Torso_Outline", "VL_Limbs_And_Back", "VL_Head"}
+    for vl in scene.view_layers:
+        if hasattr(vl, "cycles") and hasattr(vl.cycles, "use_denoising"):
+            vl.cycles.use_denoising = vl.name not in pure_2d_layers
 
 
 # ====================================================================

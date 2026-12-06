@@ -326,26 +326,28 @@ def pose_limb_ik(rig, side, is_arm, target_in_parent, pole_dir, frame, end_rot=(
     end_pos = d_hat * dist_c
     u2 = (end_pos - elbow_pos).normalized()
 
-    # Orientasikan sumbu lokal -Z segmen atas menuju u1, dan p_ortho sebagai arah bantu
-    up_side = u1.cross(p_ortho)
-    if up_side.length < 1e-5:
-        up_side = Vector((1.0, 0.0, 0.0))
-    up_side.normalize()
-    p_fix1 = up_side.cross(u1).normalized()
-    # Basis kolom: X = up_side, Y = p_fix1, Z = -u1
+    # Orientasikan sumbu lokal -Z segmen atas menuju u1 dan pastikan kaki menghadap -Y (depan):
+    # Untuk kaki (lutut menekuk ke depan -Y), -p_ortho ~ +Y lokal; untuk lengan (siku ke belakang +Y), p_ortho ~ +Y lokal.
+    y_hint = p_ortho if is_arm else -p_ortho
+    x_side = y_hint.cross(-u1)
+    if x_side.length < 1e-5:
+        x_side = Vector((1.0, 0.0, 0.0))
+    x_side.normalize()
+    y_fix1 = (-u1).cross(x_side).normalized()
+    # Basis kolom: X = x_side, Y = y_fix1, Z = -u1
     mat_up = Matrix((
-        (up_side.x, p_fix1.x, -u1.x),
-        (up_side.y, p_fix1.y, -u1.y),
-        (up_side.z, p_fix1.z, -u1.z),
+        (x_side.x, y_fix1.x, -u1.x),
+        (x_side.y, y_fix1.y, -u1.y),
+        (x_side.z, y_fix1.z, -u1.z),
     ))
     q_up = mat_up.to_quaternion()
 
-    # Hitung rotasi lokal segmen bawah relatif terhadap segmen atas
-    p_fix2 = up_side.cross(u2).normalized()
+    # Hitung rotasi lokal segmen bawah relatif terhadap segmen atas (sumbu engsel x_side sama -> bebas twist)
+    y_fix2 = (-u2).cross(x_side).normalized()
     mat_lo_w = Matrix((
-        (up_side.x, p_fix2.x, -u2.x),
-        (up_side.y, p_fix2.y, -u2.y),
-        (up_side.z, p_fix2.z, -u2.z),
+        (x_side.x, y_fix2.x, -u2.x),
+        (x_side.y, y_fix2.y, -u2.y),
+        (x_side.z, y_fix2.z, -u2.z),
     ))
     mat_lo_local = mat_up.transposed() @ mat_lo_w
     q_lo = mat_lo_local.to_quaternion()
@@ -377,9 +379,9 @@ def set_pose_stand(rig, frame, slouch=0.0, arm_l=None, arm_r=None):
 
 
 def set_pose_sit(rig, frame, seat_h=0.48, lean_x_deg=8.0, arm_l=None, arm_r=None):
-    """Postur duduk presisi di kursi kantor / bangku kayu (tanpa tembus lantai)."""
+    """Postur duduk presisi di atas permukaan kursi/bangku (anti-tembus alas duduk)."""
     bw = rig["bw"]
-    pelvis_z = max(0.32, seat_h - 0.14)
+    pelvis_z = max(0.36, seat_h + 0.04)
     key_loc(rig["pelvis"], frame, (0.0, 0.0, pelvis_z))
     key_rot(rig["pelvis"], frame, (0.0, 0.0, 0.0))
     key_rot(rig["torso"], frame, (math.radians(lean_x_deg), 0.0, 0.0))
